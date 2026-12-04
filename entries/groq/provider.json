@@ -12,5 +12,6 @@
       "endpoint": "https://api.groq.com/openai/v1"
     }
   ],
-  "desc": "Groq's LPU inference cloud"
+  "desc": "Groq's LPU inference cloud",
+  "prices_as_of": "2026-12-04"
 }

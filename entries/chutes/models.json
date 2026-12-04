@@ -392,28 +392,6 @@
     "temperature": true
   },
   {
-    "id": "tencent/Hy4",
-    "name": "tencent/Hy4",
-    "in": "0.525",
-    "out": "1.5625",
-    "cache_read": "0.025",
-    "context": 1048576,
-    "max_output": 65536,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true
-  },
-  {
     "id": "Qwen/Qwen3.8-Max-0902",
     "name": "Qwen/Qwen3.8-Max-0902",
     "in": "2",
@@ -435,5 +413,164 @@
     "tool_call": true,
     "structured_output": true,
     "temperature": true
+  },
+  {
+    "id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+    "name": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+    "in": "0.25",
+    "out": "1.07",
+    "cache_read": "0.025",
+    "context": 1048576,
+    "max_output": 393216,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "Amazon-FMR/Ergo-TEE",
+    "name": "Amazon-FMR/Ergo-TEE",
+    "in": "0.85",
+    "out": "2.65",
+    "cache_read": "0.085",
+    "context": 1048576,
+    "max_output": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+    "name": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+    "in": "0.12",
+    "out": "0.45",
+    "cache_read": "0.012",
+    "context": 1048576,
+    "max_output": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE",
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE",
+    "in": "0.25",
+    "out": "1.07",
+    "cache_read": "0.025",
+    "context": 1048576,
+    "max_output": 393216,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+    "name": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+    "in": "0.039",
+    "out": "1.25",
+    "cache_read": "0.0039",
+    "context": 262144,
+    "max_output": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "OpenUncensored/Inkling-2-Mini-Uncensored-TEE",
+    "name": "OpenUncensored/Inkling-2-Mini-Uncensored-TEE",
+    "in": "0.1",
+    "out": "0.4",
+    "cache_read": "0.01",
+    "context": 262144,
+    "max_output": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "coder3101/gemma-4-31B-it-heretic-TEE",
+    "name": "coder3101/gemma-4-31B-it-heretic-TEE",
+    "in": "0.12",
+    "out": "0.37",
+    "cache_read": "0.012",
+    "context": 131072,
+    "max_output": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "zai-org/GLM-5.2-TEE-H200",
+    "name": "zai-org/GLM-5.2-TEE-H200",
+    "in": "1.05",
+    "out": "3.35",
+    "cache_read": "0.105"
   }
 ]

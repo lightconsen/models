@@ -37,19 +37,6 @@
     }
   },
   {
-    "id": "claude-opus-4-5@20251101",
-    "name": "Claude Opus 4.5",
-    "in": "5",
-    "out": "25",
-    "cache_read": "0.5",
-    "cache_creation": "6.25",
-    "context": 200000,
-    "max_output": 64000,
-    "reasoning": true,
-    "tool_call": true,
-    "temperature": true
-  },
-  {
     "id": "claude-opus-4-6@default",
     "name": "Claude Opus 4.6",
     "in": "5",
@@ -102,25 +89,6 @@
       "in": "5",
       "out": "25",
       "cache_read": "0.5"
-    }
-  },
-  {
-    "id": "claude-sonnet-4-5@20250929",
-    "name": "Claude Sonnet 4.5",
-    "in": "3",
-    "out": "15",
-    "cache_read": "0.3",
-    "cache_creation": "3.75",
-    "context": 200000,
-    "max_output": 64000,
-    "reasoning": true,
-    "tool_call": true,
-    "temperature": true,
-    "long_context": {
-      "over": 200000,
-      "in": "6",
-      "out": "22.5",
-      "cache_read": "0.6"
     }
   },
   {

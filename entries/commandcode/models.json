@@ -424,17 +424,6 @@
     }
   },
   {
-    "id": "stepfun/Step-5-Preview",
-    "name": "Step 5 Preview",
-    "in": "1",
-    "out": "2.7",
-    "cache_read": "0.05",
-    "context": 1000000,
-    "serves": {
-      "openai": "stepfun/Step-5-Preview"
-    }
-  },
-  {
     "id": "stepfun/Step-3.7-Flash",
     "name": "Step 3.7 Flash",
     "in": "0.2",
@@ -1142,5 +1131,53 @@
     "out": "0.3",
     "cache_read": "0.015",
     "context": 1048576
+  },
+  {
+    "id": "zai-org/GLM-5.4",
+    "name": "GLM-5.4",
+    "in": "1.4",
+    "out": "4.4",
+    "cache_read": "0.26",
+    "context": 1000000
+  },
+  {
+    "id": "minimax/minimax-m4",
+    "name": "MiniMax M4",
+    "in": "0.8",
+    "out": "3.1",
+    "cache_read": "0.05",
+    "context": 1000000
+  },
+  {
+    "id": "stepfun/Step-5",
+    "name": "Step 5",
+    "in": "1",
+    "out": "2.7",
+    "cache_read": "0.1",
+    "context": 1000000
+  },
+  {
+    "id": "amazon/ergo-1.0",
+    "name": "Ergo 1.0",
+    "in": "1",
+    "out": "3",
+    "cache_read": "0.03",
+    "context": 1048576
+  },
+  {
+    "id": "subquadratic/subq-savant-1.4",
+    "name": "SubQ Savant 1.4",
+    "in": "0.1",
+    "out": "0.5",
+    "cache_read": "0.01",
+    "context": 4194304
+  },
+  {
+    "id": "thinkingmachines/inkling-2-small",
+    "name": "Inkling 2 Small",
+    "in": "0.3",
+    "out": "1",
+    "cache_read": "0.03",
+    "context": 1000000
   }
 ]

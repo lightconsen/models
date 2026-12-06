@@ -18,25 +18,6 @@
     }
   },
   {
-    "id": "ByteDance/Seed-2.0-mini",
-    "name": "Seed 2.0 Mini",
-    "in": "0.1",
-    "out": "0.4",
-    "cache_read": "0.02",
-    "context": 256000,
-    "max_output": 256000,
-    "reasoning": true,
-    "tool_call": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ]
-    },
-    "structured_output": true
-  },
-  {
     "id": "ByteDance/Seed-2.0-pro",
     "name": "Seed 2.0 Pro",
     "in": "0.5",
@@ -751,15 +732,6 @@
     "structured_output": true
   },
   {
-    "id": "Sao10K/L3-8B-Lunaris-v1-Turbo",
-    "name": "Sao10K/L3-8B-Lunaris-v1-Turbo",
-    "in": "0.04",
-    "out": "0.05",
-    "context": 8192,
-    "max_output": 8192,
-    "structured_output": true
-  },
-  {
     "id": "openai/gpt-oss-120b-Ultra",
     "name": "openai/gpt-oss-120b-Ultra",
     "in": "0.2",
@@ -821,15 +793,6 @@
       ]
     },
     "structured_output": true
-  },
-  {
-    "id": "ibm-granite/granite-4.2-8b",
-    "name": "ibm-granite/granite-4.2-8b",
-    "in": "0.06",
-    "out": "0.25",
-    "cache_read": "0.015",
-    "context": 131072,
-    "max_output": 131072
   },
   {
     "id": "google/gemini-3.7-flash",
@@ -920,22 +883,6 @@
     "structured_output": true
   },
   {
-    "id": "ByteDance/Seed-1.8",
-    "name": "ByteDance/Seed-1.8",
-    "in": "0.25",
-    "out": "2",
-    "cache_read": "0.05",
-    "context": 256000,
-    "max_output": 256000,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ]
-    },
-    "structured_output": true
-  },
-  {
     "id": "XiaomiMiMo/MiMo-V2.6-Pro",
     "name": "XiaomiMiMo/MiMo-V2.6-Pro",
     "in": "0.43",
@@ -970,15 +917,6 @@
     "structured_output": true
   },
   {
-    "id": "microsoft/phi-4",
-    "name": "microsoft/phi-4",
-    "in": "0.07",
-    "out": "0.14",
-    "context": 16384,
-    "max_output": 16384,
-    "structured_output": true
-  },
-  {
     "id": "google/gemma-4-31B-it-Ultra",
     "name": "google/gemma-4-31B-it-Ultra",
     "in": "0.27",
@@ -992,15 +930,6 @@
         "video"
       ]
     }
-  },
-  {
-    "id": "Sao10K/L3.1-70B-Euryale-v2.2",
-    "name": "Sao10K/L3.1-70B-Euryale-v2.2",
-    "in": "0.85",
-    "out": "0.85",
-    "context": 131072,
-    "max_output": 131072,
-    "structured_output": true
   },
   {
     "id": "inclusionAI/Ling-3.0-flash",
@@ -1135,20 +1064,6 @@
       ]
     },
     "structured_output": true
-  },
-  {
-    "id": "nvidia/Nemotron-Content-Safety-3.5",
-    "name": "nvidia/Nemotron-Content-Safety-3.5",
-    "in": "0.2",
-    "out": "0.2",
-    "context": 131072,
-    "max_output": 131072,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ]
-    }
   },
   {
     "id": "google/gemini-3.1-pro",
@@ -1394,6 +1309,39 @@
       "input": [
         "text",
         "image"
+      ]
+    },
+    "structured_output": true
+  },
+  {
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "name": "thinkingmachines/Inkling-2-Mini",
+    "in": "0.075",
+    "out": "0.3",
+    "cache_read": "0.015",
+    "context": 1048576,
+    "max_output": 1048576,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ]
+    },
+    "structured_output": true
+  },
+  {
+    "id": "inclusionAI/LingSante-3.1-air-VL",
+    "name": "inclusionAI/LingSante-3.1-air-VL",
+    "in": "0.06",
+    "out": "0.18",
+    "cache_read": "0.012",
+    "context": 131072,
+    "max_output": 131072,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
       ]
     },
     "structured_output": true

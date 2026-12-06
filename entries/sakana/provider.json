@@ -12,5 +12,6 @@
       "endpoint": "https://api.sakana.ai/v1"
     }
   ],
-  "desc": "Sakana AI's own API, serving the models it trains"
+  "desc": "Sakana AI's own API, serving the models it trains",
+  "prices_as_of": "2026-12-06"
 }

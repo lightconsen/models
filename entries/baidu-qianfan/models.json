@@ -71,36 +71,6 @@
     }
   },
   {
-    "id": "DeepSeek-V4-Flash-0731",
-    "name": "DeepSeek-V4-Flash-0731（空闲时段为限时活动，8月25日0点起生效）",
-    "in": "3",
-    "out": "9",
-    "cache_read": "0.1",
-    "off_peak": {
-      "in": "3",
-      "out": "4.5",
-      "cache_read": "0.05"
-    },
-    "peak_hours": {
-      "tz_offset": 480,
-      "windows": [
-        {
-          "days": [
-            "mon",
-            "tue",
-            "wed",
-            "thu",
-            "fri",
-            "sat",
-            "sun"
-          ],
-          "start": "08:00",
-          "end": "22:00"
-        }
-      ]
-    }
-  },
-  {
     "id": "DeepSeek-V4-Pro",
     "name": "DeepSeek-V4-Pro",
     "in": "12",
@@ -128,13 +98,6 @@
     "in": "8",
     "out": "28",
     "cache_read": "2"
-  },
-  {
-    "id": "GLM-5.1",
-    "name": "GLM-5.1",
-    "in": "6",
-    "out": "24",
-    "cache_read": "1.3"
   },
   {
     "id": "Qwen3.5-397B-A17B",
@@ -253,5 +216,19 @@
     "in": "8",
     "out": "28",
     "cache_read": "0.8"
+  },
+  {
+    "id": "MiniMax-M4",
+    "name": "MiniMax-M4",
+    "in": "5",
+    "out": "20",
+    "cache_read": "0.3"
+  },
+  {
+    "id": "GLM-5.4",
+    "name": "GLM-5.4",
+    "in": "8",
+    "out": "28",
+    "cache_read": "2"
   }
 ]

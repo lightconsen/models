@@ -28,10 +28,6 @@
     "name": "Kimi K3"
   },
   {
-    "id": "kimi-k2.7-code",
-    "name": "Kimi K2.7 Code"
-  },
-  {
     "id": "deepseek-v4.1-flash",
     "name": "DeepSeek V4.1 Flash"
   },
@@ -72,20 +68,8 @@
     "name": "Qwen3.7 Plus"
   },
   {
-    "id": "hy4-preview",
-    "name": "Hy4 preview"
-  },
-  {
     "id": "hy3",
     "name": "Hy3"
-  },
-  {
-    "id": "step-5-preview",
-    "name": "Step 5 Preview"
-  },
-  {
-    "id": "beam-free",
-    "name": "Beam Free"
   },
   {
     "id": "kimi-k3.1-pro",
@@ -112,15 +96,31 @@
     "name": "Hy4"
   },
   {
-    "id": "hy4-flash-free",
-    "name": "Hy4 flash Free"
-  },
-  {
     "id": "longcat-2.5",
     "name": "LongCat-2.5"
   },
   {
-    "id": "hungerg-free",
-    "name": "HungerG Free"
+    "id": "step-5",
+    "name": "Step 5"
+  },
+  {
+    "id": "hy4-flash",
+    "name": "Hy4 flash"
+  },
+  {
+    "id": "beam-contributor",
+    "name": "Beam Contributor"
+  },
+  {
+    "id": "glm-5.4",
+    "name": "GLM-5.4"
+  },
+  {
+    "id": "minimax-m4",
+    "name": "MiniMax M4"
+  },
+  {
+    "id": "subq-savant-1.4-free",
+    "name": "SubQ Savant 1.4 Free"
   }
 ]

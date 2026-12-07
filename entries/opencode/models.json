@@ -35,13 +35,6 @@
     "cache_read": "0.104"
   },
   {
-    "id": "kimi-k2.7-code",
-    "name": "Kimi K2.7 Code",
-    "in": "0.95",
-    "out": "4",
-    "cache_read": "0.19"
-  },
-  {
     "id": "kimi-k3",
     "name": "Kimi K3",
     "in": "3",
@@ -246,9 +239,9 @@
   {
     "id": "gemini-4-argon",
     "name": "Gemini 4 Argon",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.1"
+    "in": "4",
+    "out": "20",
+    "cache_read": "0.2"
   },
   {
     "id": "gemini-3.8-flash",
@@ -599,9 +592,9 @@
   {
     "id": "gemini-4-carbon",
     "name": "Gemini 4 Carbon",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.1"
+    "in": "4",
+    "out": "20",
+    "cache_read": "0.2"
   },
   {
     "id": "gemini-4-hydrogen",
@@ -659,5 +652,13 @@
       "cache_read": "0.2",
       "cache_creation": "5"
     }
+  },
+  {
+    "id": "kimi-k3.1-pro",
+    "name": "Kimi K3.1 Pro",
+    "in": "2",
+    "out": "10",
+    "cache_read": "0.2",
+    "cache_creation": "2"
   }
 ]

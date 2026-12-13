@@ -1,33 +1,5 @@
 [
   {
-    "id": "mimo-v2.5",
-    "name": "Xiaomi: MiMo-V2.5",
-    "in": "0.4",
-    "out": "2",
-    "cache_read": "0.08",
-    "serves": {
-      "openai": "xiaomi/mimo-v2.5",
-      "anthropic": "xiaomi/mimo-v2.5"
-    },
-    "context": 1000000,
-    "max_output": 65536,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "audio",
-        "image",
-        "text",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "deepseek-v4-flash-0731",
     "name": "DeepSeek: DeepSeek V4 Flash 0731",
     "in": "0.13",
@@ -38,7 +10,7 @@
       "anthropic": "deepseek/deepseek-v4-flash-0731"
     },
     "context": 1048576,
-    "max_output": 943718,
+    "max_output": 384000,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -114,56 +86,6 @@
       "in": "0.1",
       "out": "0.6",
       "cache_read": "0.01"
-    }
-  },
-  {
-    "id": "hy3",
-    "name": "Tencent: Hy3",
-    "in": "0.132",
-    "out": "0.528",
-    "cache_read": "0.033",
-    "serves": {
-      "openai": "tencent/hy3",
-      "anthropic": "tencent/hy3"
-    },
-    "context": 262144,
-    "max_output": 128000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "hy4-preview",
-    "name": "Tencent: Hy4 preview",
-    "in": "0.834",
-    "out": "2.501",
-    "cache_read": "0.042",
-    "serves": {
-      "openai": "tencent/hy4-preview",
-      "anthropic": "tencent/hy4-preview"
-    },
-    "context": 1048576,
-    "max_output": 64000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
     }
   },
   {
@@ -291,7 +213,7 @@
       "anthropic": "deepseek/deepseek-v4.1-flash"
     },
     "context": 1048576,
-    "max_output": 393216,
+    "max_output": 943718,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -429,10 +351,10 @@
   {
     "id": "gpt-5.6-sol",
     "name": "OpenAI: GPT-5.6 Sol",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.2",
-    "cache_creation": "2.5",
+    "in": "2.5",
+    "out": "15",
+    "cache_read": "0.25",
+    "cache_creation": "3.125",
     "serves": {
       "openai": "openai/gpt-5.6-sol",
       "anthropic": "openai/gpt-5.6-sol"
@@ -455,9 +377,9 @@
     },
     "knowledge": "2026-02-16",
     "batch": {
-      "in": "2",
-      "out": "10",
-      "cache_read": "0.2"
+      "in": "2.5",
+      "out": "15",
+      "cache_read": "0.25"
     }
   },
   {
@@ -564,37 +486,6 @@
     "serves": {
       "openai": "google/gemini-2.5-flash-lite",
       "anthropic": "google/gemini-2.5-flash-lite"
-    },
-    "context": 1048576,
-    "max_output": 65535,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "audio",
-        "image",
-        "pdf",
-        "text",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2025-01-31"
-  },
-  {
-    "id": "gemini-2.5-flash",
-    "name": "Google: Gemini 2.5 Flash",
-    "in": "0.3",
-    "out": "2.5",
-    "cache_read": "0.03",
-    "cache_creation": "0.0833333333333333",
-    "serves": {
-      "openai": "google/gemini-2.5-flash",
-      "anthropic": "google/gemini-2.5-flash"
     },
     "context": 1048576,
     "max_output": 65535,
@@ -744,15 +635,15 @@
   {
     "id": "deepseek-v4-pro-0813",
     "name": "DeepSeek: DeepSeek V4 Pro 0813",
-    "in": "1.32",
-    "out": "3.96",
-    "cache_read": "0.044",
+    "in": "0.66",
+    "out": "1.98",
+    "cache_read": "0.022",
     "serves": {
       "openai": "deepseek/deepseek-v4-pro-0813",
       "anthropic": "deepseek/deepseek-v4-pro-0813"
     },
     "context": 1048576,
-    "max_output": 943718,
+    "max_output": 393216,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -812,7 +703,7 @@
       "anthropic": "deepseek/deepseek-v3.2"
     },
     "context": 163840,
-    "max_output": 147456,
+    "max_output": 65536,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -1645,10 +1536,10 @@
   {
     "id": "qwen3.7-plus",
     "name": "Qwen: Qwen3.7 Plus",
-    "in": "0.32",
-    "out": "1.28",
-    "cache_read": "0.064",
-    "cache_creation": "0.4",
+    "in": "0.2208",
+    "out": "0.8808",
+    "cache_read": "0.0448",
+    "cache_creation": "0.2752",
     "serves": {
       "openai": "qwen/qwen3.7-plus",
       "anthropic": "qwen/qwen3.7-plus"
@@ -1684,7 +1575,7 @@
       "anthropic": "qwen/qwen3.8-27b"
     },
     "context": 1024000,
-    "max_output": 131072,
+    "max_output": 235929,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -2363,7 +2254,10 @@
       "output": [
         "text"
       ]
-    }
+    },
+    "in": "0.06",
+    "out": "0.15",
+    "cache_read": "0.015"
   },
   {
     "id": "z-ai/glm-5.3-flash:batch",
@@ -2497,8 +2391,8 @@
     "in": "2",
     "out": "6",
     "cache_read": "0.25",
-    "context": 1048576,
-    "max_output": 65536,
+    "context": 1000000,
+    "max_output": 900000,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -2519,7 +2413,7 @@
     "out": "0.2",
     "cache_read": "0.04",
     "context": 1048576,
-    "max_output": 235929,
+    "max_output": 943718,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -2536,9 +2430,9 @@
   {
     "id": "sakana/sakana-namazu",
     "name": "Sakana: Sakana Namazu",
-    "in": "0.95",
-    "out": "4",
-    "cache_read": "0.15",
+    "in": "1.9",
+    "out": "6",
+    "cache_read": "0.3",
     "context": 262144,
     "max_output": 65536,
     "reasoning": true,
@@ -2563,7 +2457,7 @@
     "out": "1.2",
     "cache_read": "0.04",
     "context": 131072,
-    "max_output": 117964,
+    "max_output": 16384,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -2638,7 +2532,7 @@
   {
     "id": "inclusionai/ling-3.0-flash",
     "name": "inclusionAI: Ling 3.0 Flash",
-    "context": 131072,
+    "context": 262144,
     "max_output": 32768,
     "reasoning": true,
     "tool_call": true,
@@ -2663,7 +2557,7 @@
     "out": "4.05",
     "cache_read": "0.17",
     "context": 1048576,
-    "max_output": 471859,
+    "max_output": 262144,
     "reasoning": true,
     "tool_call": true,
     "structured_output": false,
@@ -2736,10 +2630,10 @@
   {
     "id": "openai/gpt-5.6-sol-pro",
     "name": "OpenAI: GPT-5.6 Sol Pro",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.2",
-    "cache_creation": "2.5",
+    "in": "2.5",
+    "out": "15",
+    "cache_read": "0.25",
+    "cache_creation": "3.125",
     "context": 1050000,
     "max_output": 128000,
     "reasoning": true,
@@ -2758,9 +2652,9 @@
     },
     "knowledge": "2026-02-16",
     "batch": {
-      "in": "2",
-      "out": "10",
-      "cache_read": "0.2"
+      "in": "2.5",
+      "out": "15",
+      "cache_read": "0.25"
     }
   },
   {
@@ -2917,34 +2811,13 @@
     }
   },
   {
-    "id": "nvidia/nemotron-3.5-content-safety",
-    "name": "NVIDIA: Nemotron 3.5 Content Safety",
-    "in": "0.2",
-    "out": "0.2",
-    "context": 131072,
-    "max_output": 117964,
-    "reasoning": true,
-    "tool_call": false,
-    "structured_output": false,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "nvidia/nemotron-3-ultra-550b-a55b",
     "name": "NVIDIA: Nemotron 3 Ultra",
     "in": "0.6",
     "out": "2.4",
     "cache_read": "0.12",
     "context": 262144,
-    "max_output": 16384,
+    "max_output": 235929,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -3127,7 +3000,7 @@
     "id": "qwen/qwen3.6-35b-a3b",
     "name": "Qwen: Qwen3.6 35B A3B",
     "context": 262144,
-    "max_output": 235929,
+    "max_output": 65536,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -3150,7 +3023,7 @@
     "id": "qwen/qwen3.6-27b",
     "name": "Qwen: Qwen3.6 27B",
     "context": 262144,
-    "max_output": 81920,
+    "max_output": 65536,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -3469,9 +3342,9 @@
   {
     "id": "mistralai/mistral-small-2603",
     "name": "Mistral: Mistral Small 4",
-    "in": "0.165",
-    "out": "0.66",
-    "cache_read": "0.0165",
+    "in": "0.15",
+    "out": "0.6",
+    "cache_read": "0.015",
     "context": 262144,
     "max_output": 209715,
     "reasoning": true,
@@ -3486,6 +3359,11 @@
       "output": [
         "text"
       ]
+    },
+    "batch": {
+      "in": "0.075",
+      "out": "0.3",
+      "cache_read": "0.0075"
     }
   },
   {
@@ -3555,7 +3433,7 @@
     "in": "0.1",
     "out": "0.15",
     "context": 262144,
-    "max_output": 235929,
+    "max_output": 40960,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -3914,9 +3792,9 @@
     "name": "MiniMax: MiniMax M2.5",
     "in": "0.3",
     "out": "1.2",
-    "cache_read": "0.03",
-    "context": 198000,
-    "max_output": 32768,
+    "cache_read": "0.06",
+    "context": 65536,
+    "max_output": 58982,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -4059,7 +3937,7 @@
   {
     "id": "z-ai/glm-4.7-flash",
     "name": "Z.ai: GLM 4.7 Flash",
-    "context": 200000,
+    "context": 131072,
     "max_output": 117964,
     "reasoning": true,
     "tool_call": true,
@@ -4072,7 +3950,9 @@
       "output": [
         "text"
       ]
-    }
+    },
+    "in": "0.0605",
+    "out": "0.4"
   },
   {
     "id": "openai/gpt-5.2-codex",
@@ -4102,7 +3982,7 @@
     "in": "0.6",
     "out": "2.2",
     "cache_read": "0.11",
-    "context": 204800,
+    "context": 202752,
     "max_output": 131072,
     "reasoning": true,
     "tool_call": true,
@@ -4281,7 +4161,7 @@
     "max_output": 32768,
     "reasoning": true,
     "tool_call": true,
-    "structured_output": true,
+    "structured_output": false,
     "temperature": true,
     "modalities": {
       "input": [
@@ -4336,8 +4216,8 @@
   {
     "id": "amazon/nova-2-lite-v1",
     "name": "Amazon: Nova 2 Lite",
-    "in": "0.3",
-    "out": "2.5",
+    "in": "0.33",
+    "out": "2.75",
     "context": 1000000,
     "max_output": 65535,
     "reasoning": true,
@@ -4398,6 +4278,11 @@
       "output": [
         "text"
       ]
+    },
+    "batch": {
+      "in": "0.075",
+      "out": "0.075",
+      "cache_read": "0.0075"
     }
   },
   {
@@ -4582,28 +4467,6 @@
     }
   },
   {
-    "id": "amazon/nova-premier-v1",
-    "name": "Amazon: Nova Premier 1.0",
-    "in": "2.5",
-    "out": "12.5",
-    "cache_read": "0.625",
-    "context": 1000000,
-    "max_output": 32000,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": false,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "mistralai/voxtral-small-24b-2507",
     "name": "Mistral: Voxtral Small 24B 2507",
     "in": "0.1",
@@ -4718,29 +4581,6 @@
     }
   },
   {
-    "id": "openai/gpt-5-pro",
-    "name": "OpenAI: GPT-5 Pro",
-    "in": "15",
-    "out": "120",
-    "context": 400000,
-    "max_output": 128000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-09-30"
-  },
-  {
     "id": "qwen/qwen3-vl-30b-a3b-instruct",
     "name": "Qwen: Qwen3 VL 30B A3B Instruct",
     "context": 262144,
@@ -4761,35 +4601,12 @@
     "knowledge": "2025-03-31"
   },
   {
-    "id": "openai/gpt-5-pro:batch",
-    "name": "OpenAI: GPT-5 Pro (batch)",
-    "in": "7.5",
-    "out": "60",
-    "context": 400000,
-    "max_output": 128000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-09-30"
-  },
-  {
     "id": "z-ai/glm-4.6",
     "name": "Z.ai: GLM 4.6",
     "in": "0.6",
     "out": "2.2",
     "cache_read": "0.11",
-    "context": 204800,
+    "context": 202752,
     "max_output": 131072,
     "reasoning": true,
     "tool_call": true,
@@ -4804,31 +4621,6 @@
       ]
     },
     "knowledge": "2025-03-31"
-  },
-  {
-    "id": "anthropic/claude-sonnet-4.5:batch",
-    "name": "Anthropic: Claude Sonnet 4.5 (batch)",
-    "in": "1.5",
-    "out": "7.5",
-    "cache_read": "0.15",
-    "cache_creation": "1.875",
-    "context": 1000000,
-    "max_output": 64000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2025-01-31"
   },
   {
     "id": "anthropic/claude-sonnet-4.5",
@@ -4925,7 +4717,7 @@
     "out": "1.9",
     "cache_read": "0.1",
     "context": 262144,
-    "max_output": 32768,
+    "max_output": 16384,
     "reasoning": false,
     "tool_call": true,
     "structured_output": true,
@@ -4989,7 +4781,7 @@
     "id": "qwen/qwen3-next-80b-a3b-instruct",
     "name": "Qwen: Qwen3 Next 80B A3B Instruct",
     "context": 262144,
-    "max_output": 235929,
+    "max_output": 16384,
     "reasoning": false,
     "tool_call": true,
     "structured_output": true,
@@ -5003,27 +4795,6 @@
       ]
     },
     "knowledge": "2025-09-30"
-  },
-  {
-    "id": "moonshotai/kimi-k2-0905",
-    "name": "MoonshotAI: Kimi K2 0905",
-    "in": "0.6",
-    "out": "2.5",
-    "context": 262144,
-    "max_output": 98304,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-12-31"
   },
   {
     "id": "nousresearch/hermes-4-405b",
@@ -5067,30 +4838,6 @@
       ]
     },
     "knowledge": "2025-03-31"
-  },
-  {
-    "id": "mistralai/mistral-medium-3.1",
-    "name": "Mistral: Mistral Medium 3.1",
-    "in": "0.44",
-    "out": "2.2",
-    "cache_read": "0.044",
-    "context": 131072,
-    "max_output": 104857,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2025-06-30"
   },
   {
     "id": "openai/gpt-5",
@@ -5140,34 +4887,10 @@
     "knowledge": "2024-12-31"
   },
   {
-    "id": "openai/gpt-5:batch",
-    "name": "OpenAI: GPT-5 (batch)",
-    "in": "0.625",
-    "out": "5",
-    "cache_read": "0.0625",
-    "context": 400000,
-    "max_output": 128000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-09-30"
-  },
-  {
     "id": "openai/gpt-5-nano",
     "name": "OpenAI: GPT-5 Nano",
     "context": 400000,
-    "max_output": 128000,
+    "max_output": 360000,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -5183,9 +4906,9 @@
       ]
     },
     "knowledge": "2024-05-31",
-    "in": "0.025",
-    "out": "0.2",
-    "cache_read": "0.0025",
+    "in": "0.05",
+    "out": "0.4",
+    "cache_read": "0.01",
     "batch": {
       "in": "0.025",
       "out": "0.2",
@@ -5193,34 +4916,10 @@
     }
   },
   {
-    "id": "openai/gpt-5-mini:batch",
-    "name": "OpenAI: GPT-5 Mini (batch)",
-    "in": "0.125",
-    "out": "1",
-    "cache_read": "0.0125",
-    "context": 400000,
-    "max_output": 128000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-05-31"
-  },
-  {
     "id": "openai/gpt-5-mini",
     "name": "OpenAI: GPT-5 Mini",
     "context": 400000,
-    "max_output": 128000,
+    "max_output": 360000,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -5236,9 +4935,9 @@
       ]
     },
     "knowledge": "2024-05-31",
-    "in": "0.125",
-    "out": "1",
-    "cache_read": "0.0125"
+    "in": "0.25",
+    "out": "2",
+    "cache_read": "0.03"
   },
   {
     "id": "anthropic/claude-opus-4.1",
@@ -5311,7 +5010,12 @@
     "knowledge": "2025-03-31",
     "in": "0.3",
     "out": "0.9",
-    "cache_read": "0.03"
+    "cache_read": "0.03",
+    "batch": {
+      "in": "0.15",
+      "out": "0.45",
+      "cache_read": "0.015"
+    }
   },
   {
     "id": "qwen/qwen3-coder-30b-a3b-instruct",
@@ -5400,27 +5104,6 @@
     "knowledge": "2024-12-31"
   },
   {
-    "id": "qwen/qwen3-235b-a22b-thinking-2507",
-    "name": "Qwen: Qwen3 235B A22B Thinking 2507",
-    "context": 128000,
-    "max_output": 16384,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": false,
-    "temperature": true,
-    "in": "0.45",
-    "out": "3.5",
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2025-06-30"
-  },
-  {
     "id": "qwen/qwen3-coder",
     "name": "Qwen: Qwen3 Coder 480B A35B",
     "context": 262144,
@@ -5437,7 +5120,10 @@
         "text"
       ]
     },
-    "knowledge": "2025-06-30"
+    "knowledge": "2025-06-30",
+    "in": "0.3",
+    "out": "1",
+    "cache_read": "0.1"
   },
   {
     "id": "bytedance/ui-tars-1.5-7b",
@@ -5466,7 +5152,7 @@
     "id": "qwen/qwen3-235b-a22b-2507",
     "name": "Qwen: Qwen3 235B A22B Instruct 2507",
     "context": 262144,
-    "max_output": 117964,
+    "max_output": 16384,
     "reasoning": false,
     "tool_call": true,
     "structured_output": true,
@@ -5553,7 +5239,7 @@
   {
     "id": "mistralai/mistral-small-3.2-24b-instruct",
     "name": "Mistral: Mistral Small 3.2 24B",
-    "context": 256000,
+    "context": 131072,
     "max_output": 16384,
     "reasoning": false,
     "tool_call": true,
@@ -5569,56 +5255,6 @@
       ]
     },
     "knowledge": "2023-10-31"
-  },
-  {
-    "id": "google/gemini-2.5-pro",
-    "name": "Google: Gemini 2.5 Pro",
-    "in": "1.25",
-    "out": "10",
-    "cache_read": "0.125",
-    "cache_creation": "0.375",
-    "context": 1048576,
-    "max_output": 65536,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "audio",
-        "image",
-        "pdf",
-        "text",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2025-01-31"
-  },
-  {
-    "id": "openai/o3-pro",
-    "name": "OpenAI: o3 Pro",
-    "in": "20",
-    "out": "80",
-    "context": 200000,
-    "max_output": 100000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-30"
   },
   {
     "id": "google/gemini-2.5-pro-preview",
@@ -5650,37 +5286,13 @@
     "id": "deepseek/deepseek-r1-0528",
     "name": "DeepSeek: R1 0528",
     "context": 163840,
-    "max_output": 32000,
+    "max_output": 32768,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
     "temperature": true,
     "modalities": {
       "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2025-03-31"
-  },
-  {
-    "id": "mistralai/mistral-medium-3",
-    "name": "Mistral: Mistral Medium 3",
-    "in": "0.44",
-    "out": "2.2",
-    "cache_read": "0.044",
-    "context": 131072,
-    "max_output": 104857,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
         "text"
       ],
       "output": [
@@ -5771,54 +5383,6 @@
     "knowledge": "2025-03-31"
   },
   {
-    "id": "openai/o3",
-    "name": "OpenAI: o3",
-    "in": "2",
-    "out": "8",
-    "cache_read": "0.5",
-    "context": 200000,
-    "max_output": 100000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-30"
-  },
-  {
-    "id": "openai/o3:batch",
-    "name": "OpenAI: o3 (batch)",
-    "in": "1",
-    "out": "4",
-    "cache_read": "0.25",
-    "context": 200000,
-    "max_output": 100000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-30"
-  },
-  {
     "id": "openai/gpt-4.1",
     "name": "OpenAI: GPT-4.1",
     "in": "2",
@@ -5830,30 +5394,6 @@
     "tool_call": true,
     "structured_output": true,
     "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-30"
-  },
-  {
-    "id": "openai/o4-mini:batch",
-    "name": "OpenAI: o4 Mini (batch)",
-    "in": "0.55",
-    "out": "2.2",
-    "cache_read": "0.1375",
-    "context": 200000,
-    "max_output": 100000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
     "modalities": {
       "input": [
         "image",
@@ -5920,30 +5460,6 @@
     "in": "0.2",
     "out": "0.8",
     "cache_read": "0.05",
-    "context": 1047576,
-    "max_output": 32768,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-30"
-  },
-  {
-    "id": "openai/gpt-4.1-nano:batch",
-    "name": "OpenAI: GPT-4.1 Nano (batch)",
-    "in": "0.05",
-    "out": "0.2",
-    "cache_read": "0.0125",
     "context": 1047576,
     "max_output": 32768,
     "reasoning": false,
@@ -6078,7 +5594,7 @@
     "in": "0.05",
     "out": "0.1",
     "context": 131072,
-    "max_output": 117964,
+    "max_output": 16384,
     "reasoning": false,
     "tool_call": false,
     "structured_output": true,
@@ -6243,29 +5759,6 @@
     }
   },
   {
-    "id": "mistralai/mistral-saba",
-    "name": "Mistral: Saba",
-    "in": "0.2",
-    "out": "0.6",
-    "cache_read": "0.02",
-    "context": 32768,
-    "max_output": 26214,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-09-30"
-  },
-  {
     "id": "aion-labs/aion-rp-llama-3.1-8b",
     "name": "AionLabs: Aion-RP 1.0 (8B)",
     "in": "0.8",
@@ -6353,29 +5846,6 @@
     "knowledge": "2024-06-30"
   },
   {
-    "id": "openai/o3-mini:batch",
-    "name": "OpenAI: o3 Mini (batch)",
-    "in": "0.55",
-    "out": "2.2",
-    "cache_read": "0.275",
-    "context": 200000,
-    "max_output": 100000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": false,
-    "modalities": {
-      "input": [
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2023-10-31"
-  },
-  {
     "id": "mistralai/mistral-small-24b-instruct-2501",
     "name": "Mistral: Mistral Small 3",
     "in": "0.05",
@@ -6442,7 +5912,7 @@
     "id": "deepseek/deepseek-chat",
     "name": "DeepSeek: DeepSeek V3",
     "context": 163840,
-    "max_output": 16000,
+    "max_output": 16384,
     "reasoning": false,
     "tool_call": true,
     "structured_output": true,
@@ -6463,7 +5933,7 @@
     "in": "0.72",
     "out": "0.72",
     "context": 131072,
-    "max_output": 115200,
+    "max_output": 32768,
     "reasoning": false,
     "tool_call": true,
     "structured_output": true,
@@ -6589,29 +6059,6 @@
     "knowledge": "2023-10-31"
   },
   {
-    "id": "mistralai/mistral-large-2407",
-    "name": "Mistral Large 2407",
-    "in": "2",
-    "out": "6",
-    "cache_read": "0.2",
-    "context": 131072,
-    "max_output": 104857,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-03-31"
-  },
-  {
     "id": "qwen/qwen-2.5-coder-32b-instruct",
     "name": "Qwen2.5 Coder 32B Instruct",
     "in": "0.66",
@@ -6652,28 +6099,6 @@
       ]
     },
     "knowledge": "2024-04-30"
-  },
-  {
-    "id": "anthracite-org/magnum-v4-72b",
-    "name": "Magnum v4 72B",
-    "in": "2.5",
-    "out": "5",
-    "context": 32768,
-    "max_output": 4096,
-    "reasoning": false,
-    "tool_call": false,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-30",
-    "cache_read": "2.5"
   },
   {
     "id": "qwen/qwen-2.5-72b-instruct",
@@ -6758,27 +6183,6 @@
     "knowledge": "2023-12-31",
     "in": "0.05",
     "out": "0.33"
-  },
-  {
-    "id": "sao10k/l3.1-euryale-70b",
-    "name": "Sao10K: Llama 3.1 Euryale 70B v2.2",
-    "context": 131072,
-    "max_output": 16384,
-    "reasoning": false,
-    "tool_call": false,
-    "structured_output": true,
-    "temperature": true,
-    "in": "0.85",
-    "out": "0.85",
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2023-12-31"
   },
   {
     "id": "sao10k/l3-lunaris-8b",
@@ -6982,29 +6386,6 @@
     "knowledge": "2023-10-31"
   },
   {
-    "id": "mistralai/mixtral-8x22b-instruct",
-    "name": "Mistral: Mixtral 8x22B Instruct",
-    "in": "2",
-    "out": "6",
-    "cache_read": "0.2",
-    "context": 65536,
-    "max_output": 52428,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-01-31"
-  },
-  {
     "id": "openai/gpt-4o:batch",
     "name": "OpenAI: GPT-4o (batch)",
     "in": "1.25",
@@ -7029,141 +6410,10 @@
     "knowledge": "2023-10-31"
   },
   {
-    "id": "openai/gpt-4-turbo:batch",
-    "name": "OpenAI: GPT-4 Turbo (batch)",
-    "in": "5",
-    "out": "15",
-    "context": 128000,
-    "max_output": 4096,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2023-12-31"
-  },
-  {
-    "id": "mistralai/mistral-large",
-    "name": "Mistral Large",
-    "context": 128000,
-    "max_output": 102400,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-11-30",
-    "in": "2",
-    "out": "6",
-    "cache_read": "0.2"
-  },
-  {
-    "id": "openai/gpt-3.5-turbo-0613",
-    "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
-    "in": "1",
-    "out": "2",
-    "context": 4095,
-    "max_output": 3685,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2021-09-30"
-  },
-  {
-    "id": "openai/gpt-3.5-turbo-16k",
-    "name": "OpenAI: GPT-3.5 Turbo 16k",
-    "in": "3",
-    "out": "4",
-    "context": 16385,
-    "max_output": 4096,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2021-09-30"
-  },
-  {
-    "id": "mancer/weaver",
-    "name": "Mancer: Weaver (alpha)",
-    "in": "0.3",
-    "out": "0.5",
-    "context": 8000,
-    "max_output": 6000,
-    "reasoning": false,
-    "tool_call": false,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2023-06-30",
-    "cache_read": "0.3"
-  },
-  {
-    "id": "undi95/remm-slerp-l2-13b",
-    "name": "ReMM SLERP 13B",
-    "context": 6144,
-    "max_output": 5529,
-    "reasoning": false,
-    "tool_call": false,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2023-06-30",
-    "in": "0.3",
-    "out": "0.5",
-    "cache_read": "0.2"
-  },
-  {
     "id": "gryphe/mythomax-l2-13b",
     "name": "MythoMax 13B",
-    "context": 8192,
-    "max_output": 7372,
+    "context": 4096,
+    "max_output": 3686,
     "reasoning": false,
     "tool_call": false,
     "structured_output": true,
@@ -7176,28 +6426,9 @@
         "text"
       ]
     },
-    "knowledge": "2023-06-30"
-  },
-  {
-    "id": "openai/gpt-4",
-    "name": "OpenAI: GPT-4",
-    "in": "30",
-    "out": "60",
-    "context": 8191,
-    "max_output": 4096,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2021-09-30"
+    "knowledge": "2023-06-30",
+    "in": "0.08",
+    "out": "0.11"
   },
   {
     "id": "aion-labs/aion-3.5-mini",
@@ -7228,27 +6459,6 @@
     "cache_read": "0.75",
     "context": 262144,
     "max_output": 32768,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "upstage/solar-mini4",
-    "name": "Upstage: Solar Mini 4",
-    "in": "0.05",
-    "out": "0.2",
-    "cache_read": "0.005",
-    "context": 524288,
-    "max_output": 131072,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -7309,8 +6519,8 @@
   {
     "id": "inclusionai/ling-3.1-flash",
     "name": "inclusionAI: Ling 3.1 Flash",
-    "in": "0.075",
-    "out": "0.225",
+    "in": "0.3",
+    "out": "0.9",
     "context": 1048576,
     "max_output": 262144,
     "reasoning": true,
@@ -7325,7 +6535,7 @@
         "text"
       ]
     },
-    "cache_read": "0.015"
+    "cache_read": "0.06"
   },
   {
     "id": "openai/gpt-6.1-sol-pro",
@@ -7521,72 +6731,6 @@
     }
   },
   {
-    "id": "nex-agi/nex-n2.5-mini",
-    "name": "Nex AGI: Nex-N2.5-Mini",
-    "in": "0.025",
-    "out": "0.1",
-    "cache_read": "0.0025",
-    "context": 262144,
-    "max_output": 235929,
-    "reasoning": true,
-    "tool_call": false,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "nex-agi/nex-n2.5-pro",
-    "name": "Nex AGI: Nex-N2.5-Pro",
-    "in": "0.075",
-    "out": "0.25",
-    "cache_read": "0.015",
-    "context": 262144,
-    "max_output": 235929,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "mistralai/devstral-2512",
-    "name": "Mistral: Devstral 2 2512",
-    "in": "0.4",
-    "out": "2",
-    "cache_read": "0.04",
-    "context": 262144,
-    "max_output": 209715,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "mistralai/mistral-large-2512",
     "name": "Mistral: Mistral Large 3 2512",
     "context": 262144,
@@ -7604,48 +6748,11 @@
       "output": [
         "text"
       ]
-    }
-  },
-  {
-    "id": "moondream/moondream3.1-9b-a2b",
-    "name": "Moondream: Moondream 3.1",
-    "in": "0.3",
-    "out": "2.5",
-    "context": 32000,
-    "max_output": 4096,
-    "reasoning": true,
-    "tool_call": false,
-    "structured_output": false,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "moondream/moondream3-preview",
-    "name": "Moondream: Moondream 3 Preview",
-    "in": "0.3",
-    "out": "2.5",
-    "context": 32000,
-    "max_output": 4096,
-    "reasoning": true,
-    "tool_call": false,
-    "structured_output": false,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
+    },
+    "batch": {
+      "in": "0.25",
+      "out": "0.75",
+      "cache_read": "0.025"
     }
   },
   {
@@ -7717,14 +6824,14 @@
         "text"
       ]
     },
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.1",
-    "cache_creation": "0.1875",
+    "in": "4",
+    "out": "20",
+    "cache_read": "0.2",
+    "cache_creation": "0.375",
     "batch": {
-      "in": "1",
-      "out": "5",
-      "cache_read": "0.05"
+      "in": "2",
+      "out": "10",
+      "cache_read": "0.1"
     }
   },
   {
@@ -7741,28 +6848,6 @@
     "temperature": true,
     "modalities": {
       "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "unbiased/pareto-26.9",
-    "name": "Pareto 26.9",
-    "in": "2.5",
-    "out": "7.5",
-    "cache_read": "0.25",
-    "context": 262144,
-    "max_output": 131072,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
         "text"
       ],
       "output": [
@@ -7840,29 +6925,6 @@
     }
   },
   {
-    "id": "stepfun/step-5-preview",
-    "name": "StepFun: Step 5 Preview",
-    "in": "1",
-    "out": "2.7",
-    "cache_read": "0.1",
-    "context": 1000000,
-    "max_output": 64000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "anthropic/claude-haiku-5.5",
     "name": "Anthropic: Claude Haiku 5.5",
     "in": "0.1",
@@ -7897,7 +6959,7 @@
     "in": "0.4",
     "out": "1.2",
     "context": 1048576,
-    "max_output": 131072,
+    "max_output": 943718,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -7916,9 +6978,9 @@
   {
     "id": "deepseek/deepseek-v4.1-flash-1017",
     "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-    "in": "0.3",
-    "out": "1.2",
-    "cache_read": "0.006",
+    "in": "0.15",
+    "out": "0.6",
+    "cache_read": "0.003",
     "context": 1048576,
     "max_output": 393216,
     "reasoning": true,
@@ -7959,35 +7021,13 @@
     }
   },
   {
-    "id": "unbiased/pareto-26.10",
-    "name": "Pareto 26.10",
-    "in": "0.8",
-    "out": "3.2",
-    "cache_read": "0.03",
-    "context": 1048576,
-    "max_output": 131072,
-    "reasoning": false,
-    "tool_call": true,
-    "structured_output": false,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "moonshotai/kimi-k3.1-pro",
     "name": "MoonshotAI: Kimi K3.1 Pro",
     "in": "2",
     "out": "10",
     "cache_read": "0.2",
     "context": 1048576,
-    "max_output": 943718,
+    "max_output": 693000,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -8087,11 +7127,11 @@
   {
     "id": "particle-ai/particle-1",
     "name": "Particle AI: Particle-1",
-    "in": "0.035",
-    "out": "0.25",
-    "cache_read": "0.015",
+    "in": "0.07",
+    "out": "0.5",
+    "cache_read": "0.03",
     "context": 1048576,
-    "max_output": 131072,
+    "max_output": 943718,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -8340,9 +7380,9 @@
   {
     "id": "tencent/hy4-flash",
     "name": "Tencent: Hy4 flash",
-    "in": "0.035",
-    "out": "0.1405",
-    "cache_read": "0.0015",
+    "in": "0.07",
+    "out": "0.281",
+    "cache_read": "0.003",
     "context": 1048576,
     "max_output": 65536,
     "reasoning": true,
@@ -8397,28 +7437,6 @@
     "temperature": true,
     "modalities": {
       "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "nex-agi/nex-n2.6",
-    "name": "Nex AGI: Nex-N2.6",
-    "in": "0.12",
-    "out": "0.4",
-    "cache_read": "0.024",
-    "context": 262144,
-    "max_output": 235929,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
         "text"
       ],
       "output": [
@@ -8555,14 +7573,14 @@
   {
     "id": "google/gemini-4-carbon",
     "name": "Google: Gemini 4 Carbon",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.1",
-    "cache_creation": "0.1875",
+    "in": "4",
+    "out": "20",
+    "cache_read": "0.2",
+    "cache_creation": "0.375",
     "batch": {
-      "in": "1",
-      "out": "5",
-      "cache_read": "0.05"
+      "in": "2",
+      "out": "10",
+      "cache_read": "0.1"
     },
     "context": 1048576,
     "max_output": 943718,
@@ -8607,10 +7625,10 @@
   {
     "id": "ricursiveai/ripple-65b-preview",
     "name": "Ricursive: Ripple 65B Preview",
-    "context": 1048576,
-    "max_output": 131072,
+    "context": 131072,
+    "max_output": 117964,
     "reasoning": true,
-    "tool_call": true,
+    "tool_call": false,
     "structured_output": true,
     "temperature": true,
     "modalities": {
@@ -8620,7 +7638,10 @@
       "output": [
         "text"
       ]
-    }
+    },
+    "in": "0.2",
+    "out": "0.6",
+    "cache_read": "0.02"
   },
   {
     "id": "motif-technologies/motif-3",
@@ -8697,14 +7718,283 @@
     "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)"
   },
   {
-    "id": "unbiased/pareto-26.10-preview",
-    "name": "Pareto 26.10 Preview",
-    "in": "0.8",
-    "out": "3.2",
-    "cache_read": "0.03",
+    "id": "openai/gpt-6.3-astra",
+    "name": "OpenAI: GPT-6.3 Astra",
+    "in": "8",
+    "out": "40",
+    "cache_read": "0.4",
+    "cache_creation": "10",
+    "batch": {
+      "in": "4",
+      "out": "20",
+      "cache_read": "0.2"
+    },
+    "context": 1050000,
+    "max_output": 128000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": false,
+    "modalities": {
+      "input": [
+        "audio",
+        "image",
+        "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "qwen/qwen4-35b-a3b:tee",
+    "name": "Qwen: Qwen4 35B A3B (TEE)",
+    "in": "0.029",
+    "out": "0.175",
+    "cache_read": "0.00145",
+    "context": 1048576,
+    "max_output": 65536,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "z-ai/glm-5.4",
+    "name": "Z.ai: GLM 5.4",
+    "in": "1.4",
+    "out": "4.4",
+    "cache_read": "0.26",
+    "context": 1048576,
+    "max_output": 943718,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "qwen/qwen4-35b-a3b",
+    "name": "Qwen: Qwen4 35B A3B",
+    "context": 1048576,
+    "max_output": 65536,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "amazon/ergo-1.0",
+    "name": "Amazon Ergo",
     "context": 1048576,
     "max_output": 131072,
-    "reasoning": false,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "stepfun/step-5",
+    "name": "StepFun: Step 5",
+    "in": "1",
+    "out": "2.7",
+    "cache_read": "0.1",
+    "context": 1048576,
+    "max_output": 64000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "amazon/ergo-1.0:tee",
+    "name": "Amazon Ergo (TEE)",
+    "in": "0.6375",
+    "out": "1.9875",
+    "cache_read": "0.02135625",
+    "context": 1048576,
+    "max_output": 131072,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "minimax/minimax-m4",
+    "name": "MiniMax: MiniMax M4",
+    "in": "0.8",
+    "out": "3.1",
+    "cache_read": "0.05",
+    "context": 1000000,
+    "max_output": 524288,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "inclusionai/ling-3.2-air",
+    "name": "inclusionAI: Ling 3.2 Air",
+    "in": "0.5",
+    "out": "1",
+    "cache_read": "0.05",
+    "context": 262144,
+    "max_output": 32768,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": false,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "xiaomi/mimo-v2.6-flash-mopd",
+    "name": "Xiaomi: MiMo-V2.6-Flash-MOPD",
+    "in": "0.5",
+    "out": "1",
+    "cache_read": "0.05",
+    "context": 1048576,
+    "max_output": 32768,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": false,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "audio",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "upstage/solar-pro-4-contributor",
+    "name": "Upstage: Solar Pro 4 Contributor",
+    "in": "0.09",
+    "out": "0.36",
+    "cache_read": "0.018",
+    "context": 524288,
+    "max_output": 131072,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "upstage/solar-mini-4-5",
+    "name": "Upstage: Solar Mini 4.5",
+    "in": "0.01",
+    "out": "0.04",
+    "cache_read": "0.001",
+    "context": 524288,
+    "max_output": 131072,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "thinkingmachines/inkling-2-mini:tee",
+    "name": "Thinking Machines: Inkling 2 Mini (TEE)",
+    "in": "0.0241",
+    "out": "0.0965",
+    "cache_read": "0.0113993",
+    "context": 262144,
+    "max_output": 65536,
+    "reasoning": true,
     "tool_call": true,
     "structured_output": true,
     "temperature": true,
@@ -8719,13 +8009,57 @@
     }
   },
   {
-    "id": "inclusionai/ling-3.0-tiny",
-    "name": "inclusionAI: Ling 3.0 Tiny",
-    "in": "0.015",
-    "out": "0.045",
-    "cache_read": "0.003",
+    "id": "inclusionai/lingsante-3.1-air-vl",
+    "name": "inclusionAI: LingSante 3.1 Air VL",
+    "in": "0.12",
+    "out": "0.36",
+    "cache_read": "0.024",
+    "context": 131072,
+    "max_output": 32768,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "inclusionai/ling-3.2-flash",
+    "name": "inclusionAI: Ling 3.2 Flash",
+    "in": "0.3",
+    "out": "0.9",
+    "cache_read": "0.06",
     "context": 262144,
-    "max_output": 250000,
+    "max_output": 235929,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "baidu/ernie-5.5-flash-preview",
+    "name": "Baidu: ERNIE-5.5-Flash-Preview",
+    "in": "0.28",
+    "out": "1.13",
+    "cache_read": "0.028",
+    "context": 1024000,
+    "max_output": 921600,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -8738,5 +8072,290 @@
         "text"
       ]
     }
+  },
+  {
+    "id": "anthropic/claude-mythos-5.2",
+    "name": "Anthropic: Claude Mythos 5.2",
+    "context": 1000000,
+    "max_output": 128000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": false,
+    "modalities": {
+      "input": [
+        "image",
+        "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "openai/gpt-5.6-cyber",
+    "name": "OpenAI: GPT-5.6 Cyber",
+    "context": 400000,
+    "max_output": 128000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": false,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "knowledge": "2026-02-16"
+  },
+  {
+    "id": "anthropic/claude-mythos-5.1",
+    "name": "Anthropic: Claude Mythos 5.1",
+    "context": 1000000,
+    "max_output": 128000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": false,
+    "modalities": {
+      "input": [
+        "image",
+        "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "knowledge": "2026-06-01"
+  },
+  {
+    "id": "anthropic/claude-mythos-5",
+    "name": "Anthropic: Claude Mythos 5",
+    "context": 1000000,
+    "max_output": 128000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": false,
+    "modalities": {
+      "input": [
+        "image",
+        "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "knowledge": "2026-01-01"
+  },
+  {
+    "id": "deepseek/deepseek-v4.1-flash-1017:tee",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
+    "in": "0.3",
+    "out": "1.2",
+    "cache_read": "0.006",
+    "context": 1048576,
+    "max_output": 943718,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": false,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "z-ai/glm-5.3-flash:tee",
+    "name": "Z.ai: GLM 5.3 Flash (TEE)",
+    "in": "0.08",
+    "out": "0.5",
+    "cache_read": "0.012",
+    "context": 1048576,
+    "max_output": 943718,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "qwen/qwen3.8-27b:tee",
+    "name": "Qwen: Qwen3.8 27B (TEE)",
+    "in": "0.06",
+    "out": "1.25",
+    "cache_read": "0.01632",
+    "context": 262144,
+    "max_output": 65536,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "qwen/qwen3.6-27b:tee",
+    "name": "Qwen: Qwen3.6 27B (TEE)",
+    "in": "0.249",
+    "out": "2.43",
+    "cache_read": "0.09462",
+    "context": 262144,
+    "max_output": 65536,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "z-ai/glm-5.1:tee",
+    "name": "Z.ai: GLM 5.1 (TEE)",
+    "in": "0.94",
+    "out": "2.95",
+    "cache_read": "0.17014",
+    "context": 202752,
+    "max_output": 65535,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "google/gemma-4-26b-a4b-it:tee",
+    "name": "Google: Gemma 4 26B A4B  (TEE)",
+    "in": "0.032",
+    "out": "0.117",
+    "cache_read": "0.00864",
+    "context": 262144,
+    "max_output": 65536,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "google/gemma-4-31b-it:tee",
+    "name": "Google: Gemma 4 31B (TEE)",
+    "in": "0.096",
+    "out": "0.296",
+    "cache_read": "0.05664",
+    "context": 131072,
+    "max_output": 65536,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "qwen/qwen3.5-27b:tee",
+    "name": "Qwen: Qwen3.5-27B (TEE)",
+    "in": "0.18",
+    "out": "1.5",
+    "cache_read": "0.045",
+    "context": 262144,
+    "max_output": 235929,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "tngtech/deepseek-r1t2-chimera",
+    "name": "TNG: DeepSeek R1T2 Chimera",
+    "in": "1",
+    "out": "2.625",
+    "cache_read": "0.02",
+    "context": 131072,
+    "max_output": 32768,
+    "reasoning": true,
+    "tool_call": false,
+    "structured_output": false,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "knowledge": "2024-07-31"
   }
 ]

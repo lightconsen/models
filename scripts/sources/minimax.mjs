@@ -92,7 +92,17 @@ const nameOf = (vendor) => vendor.split("-").map((s) => s.charAt(0).toUpperCase(
     `> 512k` comparator inside a cell is untouched. Without this the Standard
     table is invisible to the line-by-line reader below, which is what cost
     both entries their M3 row on 2026-10-31 and stranded the flagship. */
-const dequote = (md) => md.replace(/^[ \t]*>[ \t]?/gm, "");
+/** Strip the block-quote markers the docs renderer wraps a tab's tables in.
+ *
+ * The marks are line-leading and may be **nested**: the December 2026 page
+ * writes the M3 rows under `> > | … |`, two levels deep, where older pages used
+ * one (`> | … |`). The old single-level strip left a leading `> ` behind, so the
+ * line failed the `/^\s*\|/` table test, the rows vanished, and the entry's
+ * flagship M3 read as "gone from the source" while the page still priced it — a
+ * rename-looking failure with no rename. Stripping every leading quote marker,
+ * of any depth, is what makes the table visible again. The `\s*` both sides is
+ * for the `> 512k` comparator written inside a cell, which is never line-leading. */
+const dequote = (md) => md.replace(/^(?:[ \t]*>[ \t]?)+/gm, "");
 
 /** Every markdown table in `md`, as rows of cells. The `| :-- | :-- |` alignment
     row under each header is not data. */
@@ -141,6 +151,12 @@ const parse = (md, what) => {
   const byVendor = new Map();
   for (const table of tables(body)) {
     for (const r of readTable(table, what)) {
+      // `MiniMax-Internal-Model` is a page row priced alongside M4, but it is
+      // an internal build the vendor does not sell — no endpoint answers to it.
+      // FOLLOW membership would otherwise add it to the catalogue as a model
+      // nobody can call. The name is the only signal the page gives, and it is
+      // the vendor's own word for "not a product".
+      if (/internal/i.test(r.vendor)) continue;
       byVendor.set(r.vendor, [...(byVendor.get(r.vendor) ?? []), r]);
     }
   }

@@ -121,7 +121,19 @@ export const paygId = (written) => {
 };
 
 /** A header cell's label, without the unit on the line below it. */
-const label = (c) => line1(cell(c));
+/** A header cell's label: every word of it on one line.
+ *
+ * Not `line1`. The cells are written with the bolded head and its unit on
+ * separate lines — `<br>输入<br>非音频<br>元/M token` — and a cell that *opens*
+ * with a `<br>` has an empty first line, so `line1` of it is `""` for the whole
+ * input column. Joining the lines is what `columnsOf`'s word match wants anyway:
+ * `输入 非音频 元/M token` carries both words the column name is matched on. */
+const label = (c) =>
+  String(c ?? "")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .join(" ");
 
 /** Every markdown table in the document, in order, as grids of cell text. A row
     of `---` is the alignment rule under a header rather than a row of data. */
@@ -151,15 +163,36 @@ const tableOf = (md, doc, wanted, columns) => {
   return grid;
 };
 
+/** Turn one column name into the set of words a header must contain.
+ *
+ * The name is written the way a reader reads the column — `输入(非音频)`,
+ * `缓存命中(非音频)` — but the header it has to match may spell the same thing
+ * with brackets, spaces, slashes or none: the page was rewritten in December
+ * 2026 to `输入 非音频 元/M token`, and an exact `indexOf` then found nothing and
+ * refused the whole entry. Splitting on anything that is not a letter, a digit
+ * or a full-width character turns both spellings into the same word list
+ * (`输入`, `非音频`), so a header matches when it carries every one of them. */
+const words = (s) => s.split(/[^0-9a-zA-Z一-鿿]+/).filter(Boolean);
+
 /** Where a named column sits, or drift: a renamed column would otherwise read as
-    a grid of empty cells and quietly unpriced every row. */
+    a grid of empty cells and quietly unpriced every row.
+ *
+ * Each `name` names the words a column must contain, not its exact text — see
+ * [`words`]. `输入(非音频)` still tells the non-audio input column from
+ * `输入(音频)` (the latter has no `非音频`), while surviving the reflow. Two
+ * columns satisfying one name is a drift, not a guess: the table's shape changed
+ * in a way this reader cannot read, and picking one would price the wrong column. */
 const columnsOf = (grid, doc, names) => {
   const head = grid[0].map(label);
   const at = {};
   for (const [field, name] of Object.entries(names)) {
-    const i = head.indexOf(name);
-    if (i < 0) drift(`doc ${doc}: the table has no "${name}" column — the page has changed shape`);
-    at[field] = i;
+    const want = words(name);
+    const hits = head
+      .map((h, i) => (want.every((w) => h.includes(w)) ? i : -1))
+      .filter((i) => i >= 0);
+    if (hits.length === 0) drift(`doc ${doc}: the table has no "${name}" column — the page has changed shape`);
+    if (hits.length > 1) drift(`doc ${doc}: "${name}" matches ${hits.length} columns (${hits.map((i) => head[i]).join(" / ")}) — the page has changed shape`);
+    at[field] = hits[0];
   }
   return at;
 };
@@ -208,9 +241,14 @@ const paygRows = (md) => {
   return [...rows.values()];
 };
 
-/** The Coding Plan: the models it names, ids and names, no rates. */
+/** The Coding Plan: the models it names, ids and names, no rates.
+ *
+ * The table was reshaped in December 2026 from `模型 | 说明` to `模型名称 |
+ * 长度限制(token) | 输入模态`. The model is still the first column and the
+ * rest is prose about it, so the reader keys on that column rather than on the
+ * shape of the columns beside it — which is what the plan page keeps changing. */
 const codingRows = (md) => {
-  const grid = tableOf(md, DOC.coding, (h) => h[0] === "模型" && h[1] === "说明", ["模型", "说明"]);
+  const grid = tableOf(md, DOC.coding, (h) => h[0] === "模型名称", ["模型名称"]);
   return grid
     .slice(1)
     .map((line) => line1(line[0]))

@@ -29,7 +29,11 @@
  */
 import { getText, drift, MEMBERSHIP, decimal } from "../lib/fetch.mjs";
 
-const URL = "https://mimo.mi.com/static/docs/price/pay-as-you-go.md";
+// The page moved under `/docs/en-US/` in December 2026; the old
+// `/static/docs/price/…` path now answers 404. The markdown shape is unchanged
+// (the `### Domestic Pricing` / `### Overseas Pricing` sections the parser keys
+// on are the same headings), so only the address changed.
+const URL = "https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md";
 
 /** The display names the entry's own rows already spell; kept so a row the
     source adds (a new model) never falls back to its bare id. */

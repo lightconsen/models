@@ -2,9 +2,9 @@
   {
     "id": "Qwen/Qwen3.8-27B-TEE",
     "name": "Qwen/Qwen3.8-27B-TEE",
-    "in": "0.039",
+    "in": "0.06",
     "out": "1.25",
-    "cache_read": "0.0039",
+    "cache_read": "0.01632",
     "context": 262144,
     "max_output": 65536,
     "modalities": {
@@ -26,7 +26,7 @@
     "name": "google/gemma-4-31B-turbo-TEE",
     "in": "0.12",
     "out": "0.37",
-    "cache_read": "0.012",
+    "cache_read": "0.0708",
     "context": 131072,
     "max_output": 65536,
     "modalities": {
@@ -66,34 +66,11 @@
     "temperature": true
   },
   {
-    "id": "moonshotai/Kimi-K2.6-TEE",
-    "name": "moonshotai/Kimi-K2.6-TEE",
-    "in": "0.39",
-    "out": "1.8",
-    "cache_read": "0.039",
-    "context": 262144,
-    "max_output": 65535,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true
-  },
-  {
     "id": "zai-org/GLM-5.1-TEE",
     "name": "zai-org/GLM-5.1-TEE",
-    "in": "0.9",
-    "out": "2.9",
-    "cache_read": "0.09",
+    "in": "0.94",
+    "out": "2.95",
+    "cache_read": "0.17014",
     "context": 202752,
     "max_output": 65535,
     "modalities": {
@@ -110,32 +87,11 @@
     "temperature": true
   },
   {
-    "id": "deepseek-ai/DeepSeek-V3.2-TEE",
-    "name": "deepseek-ai/DeepSeek-V3.2-TEE",
-    "in": "1",
-    "out": "1",
-    "cache_read": "0.1",
-    "context": 131072,
-    "max_output": 65536,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true
-  },
-  {
     "id": "Qwen/Qwen3.5-27B-TEE",
     "name": "Qwen/Qwen3.5-27B-TEE",
-    "in": "0.2",
-    "out": "1.75",
-    "cache_read": "0.02",
+    "in": "0.18",
+    "out": "1.5",
+    "cache_read": "0.045",
     "context": 262144,
     "max_output": 262144,
     "modalities": {
@@ -153,32 +109,11 @@
     "temperature": true
   },
   {
-    "id": "deepseek-ai/DeepSeek-V4-Flash-0731-TEE",
-    "name": "deepseek-ai/DeepSeek-V4-Flash-0731-TEE",
-    "in": "0.44",
-    "out": "1.32",
-    "cache_read": "0.044",
-    "context": 1048576,
-    "max_output": 131072,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true
-  },
-  {
     "id": "Qwen/Qwen3.6-27B-TEE",
     "name": "Qwen/Qwen3.6-27B-TEE",
-    "in": "0.25",
-    "out": "2",
-    "cache_read": "0.025",
+    "in": "0.249",
+    "out": "2.43",
+    "cache_read": "0.09462",
     "context": 262144,
     "max_output": 65536,
     "modalities": {
@@ -265,7 +200,7 @@
     "name": "moonshotai/Kimi-K3-TEE",
     "in": "1.85",
     "out": "9.5",
-    "cache_read": "0.185",
+    "cache_read": "0.140045",
     "context": 1048576,
     "max_output": 65535,
     "modalities": {
@@ -273,28 +208,6 @@
         "image",
         "text",
         "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true
-  },
-  {
-    "id": "Qwen/Qwen3.5-397B-A17B-TEE",
-    "name": "Qwen/Qwen3.5-397B-A17B-TEE",
-    "in": "0.45",
-    "out": "3",
-    "cache_read": "0.045",
-    "context": 262144,
-    "max_output": 65536,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
       ],
       "output": [
         "text"
@@ -392,11 +305,56 @@
     "temperature": true
   },
   {
-    "id": "tencent/Hy4",
-    "name": "tencent/Hy4",
-    "in": "0.525",
-    "out": "1.5625",
-    "cache_read": "0.025",
+    "id": "Qwen/Qwen3.8-Max-0902",
+    "name": "Qwen/Qwen3.8-Max-0902",
+    "in": "2",
+    "out": "6",
+    "cache_read": "0.25",
+    "context": 1000000,
+    "max_output": 131072,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "google/gemma-4-26B-A4B-it-TEE",
+    "name": "google/gemma-4-26B-A4B-it-TEE",
+    "in": "0.032",
+    "out": "0.117",
+    "cache_read": "0.00864",
+    "context": 262144,
+    "max_output": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "Qwen/Qwen4-35B-A3B-TEE",
+    "name": "Qwen/Qwen4-35B-A3B-TEE",
+    "in": "0.029",
+    "out": "0.175",
+    "cache_read": "0.00145",
     "context": 1048576,
     "max_output": 65536,
     "modalities": {
@@ -414,18 +372,125 @@
     "temperature": true
   },
   {
-    "id": "Qwen/Qwen3.8-Max-0902",
-    "name": "Qwen/Qwen3.8-Max-0902",
-    "in": "2",
-    "out": "6",
-    "cache_read": "0.25",
-    "context": 1000000,
-    "max_output": 131072,
+    "id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+    "name": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+    "in": "0.35",
+    "out": "1.4",
+    "cache_read": "0.049",
+    "context": 1048576,
+    "max_output": 393216,
     "modalities": {
       "input": [
         "image",
-        "text",
-        "video"
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "thinkingmachines/Inkling-2-Mini-TEE",
+    "name": "thinkingmachines/Inkling-2-Mini-TEE",
+    "in": "0.0241",
+    "out": "0.0965",
+    "cache_read": "0.011399",
+    "context": 262144,
+    "max_output": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+    "name": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+    "in": "0.165",
+    "out": "0.55",
+    "cache_read": "0.076065",
+    "context": 1048576,
+    "max_output": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "Amazon-FMR/Ergo-TEE",
+    "name": "Amazon-FMR/Ergo-TEE",
+    "in": "0.85",
+    "out": "2.65",
+    "cache_read": "0.028475",
+    "context": 1048576,
+    "max_output": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+    "name": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+    "in": "0.06",
+    "out": "1.5",
+    "cache_read": "0.03",
+    "context": 262144,
+    "max_output": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true
+  },
+  {
+    "id": "coder3101/gemma-4-31B-it-heretic-TEE",
+    "name": "coder3101/gemma-4-31B-it-heretic-TEE",
+    "in": "0.4",
+    "out": "1.2",
+    "cache_read": "0.2",
+    "context": 131072,
+    "max_output": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
       ],
       "output": [
         "text"

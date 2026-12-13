@@ -1480,7 +1480,7 @@
     "out": "0.6",
     "cache_read": "0.003",
     "context": 1048576,
-    "max_output": 1048576,
+    "max_output": 32768,
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
@@ -1547,9 +1547,9 @@
   {
     "id": "deepseek/deepseek-v4.1-flash-1017-ultrafast",
     "name": "DeepSeek V4.1 Flash 1017 Ultrafast",
-    "in": "2.4",
-    "out": "9.6",
-    "cache_read": "0.048",
+    "in": "1.2",
+    "out": "4.8",
+    "cache_read": "0.024",
     "context": 1048576,
     "max_output": 1048576,
     "reasoning": true,
@@ -2051,9 +2051,9 @@
   {
     "id": "google/gemini-4-argon",
     "name": "Gemini 4 Argon",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.1",
+    "in": "4",
+    "out": "20",
+    "cache_read": "0.2",
     "service_tier": {
       "name": "priority",
       "multiplier": 1.8
@@ -2079,9 +2079,9 @@
   {
     "id": "google/gemini-4-carbon",
     "name": "Gemini 4 Carbon",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.1",
+    "in": "4",
+    "out": "20",
+    "cache_read": "0.2",
     "service_tier": {
       "name": "priority",
       "multiplier": 1.8
@@ -2277,8 +2277,8 @@
   {
     "id": "humansand/ampersand-v0.1",
     "name": "Ampersand v0.1",
-    "in": "0",
-    "out": "0",
+    "in": "1",
+    "out": "5.2",
     "context": 1000000,
     "max_output": 32768,
     "reasoning": true,
@@ -2291,7 +2291,8 @@
       "output": [
         "text"
       ]
-    }
+    },
+    "cache_read": "0.2"
   },
   {
     "id": "inception/mercury-3",
@@ -3818,36 +3819,13 @@
     "name": "GPT-5",
     "in": "1.25",
     "out": "10",
-    "cache_read": "0.125",
+    "cache_read": "0.13",
     "cache_creation": "0",
     "batch": {
       "in": "0.625",
       "out": "5",
       "cache_read": "0.0625"
     },
-    "context": 400000,
-    "max_output": 128000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-09-30"
-  },
-  {
-    "id": "openai/gpt-5-fast",
-    "name": "GPT-5 (Fast)",
-    "in": "2.5",
-    "out": "20",
-    "cache_read": "0.25",
     "context": 400000,
     "max_output": 128000,
     "reasoning": true,
@@ -3893,7 +3871,7 @@
     "name": "GPT-5 mini",
     "in": "0.25",
     "out": "2",
-    "cache_read": "0.025",
+    "cache_read": "0.03",
     "cache_creation": "0",
     "batch": {
       "in": "0.125",
@@ -3918,34 +3896,11 @@
     "knowledge": "2024-05-31"
   },
   {
-    "id": "openai/gpt-5-mini-fast",
-    "name": "GPT-5 mini (Fast)",
-    "in": "0.45",
-    "out": "3.6",
-    "cache_read": "0.045",
-    "context": 400000,
-    "max_output": 128000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-05-31"
-  },
-  {
     "id": "openai/gpt-5-nano",
     "name": "GPT-5 nano",
     "in": "0.05",
     "out": "0.4",
-    "cache_read": "0.005",
+    "cache_read": "0.01",
     "cache_creation": "0",
     "batch": {
       "in": "0.025",
@@ -3968,32 +3923,6 @@
       ]
     },
     "knowledge": "2024-05-31"
-  },
-  {
-    "id": "openai/gpt-5-pro",
-    "name": "GPT-5 pro",
-    "in": "15",
-    "out": "120",
-    "batch": {
-      "in": "7.5",
-      "out": "60"
-    },
-    "context": 400000,
-    "max_output": 272000,
-    "reasoning": true,
-    "tool_call": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-09-30"
   },
   {
     "id": "openai/gpt-5.1-codex",
@@ -5307,52 +5236,6 @@
     "knowledge": "2023-10-01"
   },
   {
-    "id": "openai/o3",
-    "name": "o3",
-    "in": "2",
-    "out": "8",
-    "cache_read": "0.5",
-    "context": 200000,
-    "max_output": 100000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-01"
-  },
-  {
-    "id": "openai/o3-fast",
-    "name": "o3 (Fast)",
-    "in": "3.5",
-    "out": "14",
-    "cache_read": "0.875",
-    "context": 200000,
-    "max_output": 100000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-01"
-  },
-  {
     "id": "openai/o3-mini",
     "name": "o3-mini",
     "in": "1.1",
@@ -5372,29 +5255,6 @@
       ]
     },
     "knowledge": "2023-10-01"
-  },
-  {
-    "id": "openai/o3-pro",
-    "name": "o3 Pro",
-    "in": "20",
-    "out": "80",
-    "context": 200000,
-    "max_output": 100000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "image",
-        "pdf",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "knowledge": "2024-06-01"
   },
   {
     "id": "openai/o4-mini",
@@ -5445,11 +5305,11 @@
   {
     "id": "particle/particle-1",
     "name": "Particle-1",
-    "in": "0.125",
+    "in": "0.07",
     "out": "0.5",
-    "cache_read": "0.015",
+    "cache_read": "0.03",
     "context": 1048576,
-    "max_output": 131072,
+    "max_output": 1048576,
     "reasoning": true,
     "tool_call": true,
     "temperature": true,
@@ -5532,32 +5392,11 @@
     }
   },
   {
-    "id": "recursive/flint-v1.0",
-    "name": "Flint",
-    "in": "0",
-    "out": "0",
-    "context": 262144,
-    "max_output": 262144,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "open_weights": true
-  },
-  {
     "id": "reflection/beam",
     "name": "Beam 1.0",
-    "in": "0",
-    "out": "0",
-    "cache_read": "0",
+    "in": "0.125",
+    "out": "0.4",
+    "cache_read": "0.015",
     "context": 1048576,
     "max_output": 131072,
     "reasoning": true,
@@ -5655,9 +5494,9 @@
   {
     "id": "sakana/namazu",
     "name": "Sakana Namazu",
-    "in": "0.95",
-    "out": "4",
-    "cache_read": "0.15",
+    "in": "1.9",
+    "out": "6",
+    "cache_read": "0.3",
     "context": 256000,
     "max_output": 256000,
     "reasoning": true,
@@ -5880,9 +5719,9 @@
   {
     "id": "tencent/hy4-flash",
     "name": "Tencent Hy4 Flash",
-    "in": "0.035",
-    "out": "0.1405",
-    "cache_read": "0.0015",
+    "in": "0.07",
+    "out": "0.281",
+    "cache_read": "0.003",
     "context": 1024000,
     "max_output": 64000,
     "reasoning": true,
@@ -6798,6 +6637,378 @@
       "input": [
         "image",
         "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "alibaba/qwen4-35b-a3b",
+    "name": "Qwen 4 35B A3B",
+    "in": "0.06",
+    "out": "0.36",
+    "cache_read": "0.003",
+    "cache_creation": "0.075",
+    "context": 1000000,
+    "max_output": 262144,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "open_weights": true
+  },
+  {
+    "id": "amazon/ergo-1.0",
+    "name": "Ergo 1.0",
+    "in": "1",
+    "out": "3",
+    "cache_read": "0.03",
+    "cache_creation": "1.25",
+    "context": 1048576,
+    "max_output": 131072,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "open_weights": true
+  },
+  {
+    "id": "google/gemini-4-neon-fast",
+    "name": "Gemini 4 Neon (Fast)",
+    "in": "5.4",
+    "out": "27",
+    "cache_read": "0.27",
+    "context": 1000000,
+    "max_output": 1000000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "pdf",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "google/gemini-nano-banana-3",
+    "name": "Gemini Nano Banana 3",
+    "in": "1.5",
+    "out": "7.5",
+    "cache_read": "0.15",
+    "context": 131072,
+    "max_output": 65536,
+    "reasoning": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "image",
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "meta/llama-guard-4-12b",
+    "name": "Llama Guard 4 12B",
+    "in": "0.18",
+    "out": "0.18",
+    "context": 163840,
+    "max_output": 163840,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "open_weights": true
+  },
+  {
+    "id": "meta/muse-ember-1.1",
+    "name": "Muse Ember 1.1",
+    "in": "0",
+    "out": "0",
+    "context": 1048576,
+    "max_output": 1048576,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "minimax/minimax-m4",
+    "name": "MiniMax M4",
+    "in": "0.8",
+    "out": "3.1",
+    "cache_read": "0.05",
+    "context": 1000000,
+    "max_output": 262144,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "open_weights": true
+  },
+  {
+    "id": "openai/gpt-6.3-astra",
+    "name": "GPT-6.3 Astra",
+    "in": "8",
+    "out": "40",
+    "cache_read": "0.4",
+    "cache_creation": "10",
+    "long_context": {
+      "over": 272000,
+      "in": "16",
+      "out": "60",
+      "cache_read": "0.8",
+      "cache_creation": "20"
+    },
+    "service_tier": {
+      "name": "priority",
+      "multiplier": 2
+    },
+    "context": 1050000,
+    "max_output": 128000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "openai/gpt-6.3-astra-fast",
+    "name": "GPT-6.3 Astra (Fast)",
+    "in": "16",
+    "out": "80",
+    "cache_read": "0.8",
+    "cache_creation": "20",
+    "long_context": {
+      "over": 272000,
+      "in": "32",
+      "out": "120",
+      "cache_read": "1.6",
+      "cache_creation": "40"
+    },
+    "context": 1050000,
+    "max_output": 128000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "recursive/flint-v1.1",
+    "name": "Flint v1.1",
+    "in": "0",
+    "out": "0",
+    "context": 262144,
+    "max_output": 262144,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "open_weights": true
+  },
+  {
+    "id": "reflection/beam-contributor",
+    "name": "Beam 1.0 Contributor",
+    "in": "0",
+    "out": "0",
+    "context": 1048576,
+    "max_output": 131072,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "open_weights": true
+  },
+  {
+    "id": "scaledown/toolcall",
+    "name": "Toolcall",
+    "in": "0",
+    "out": "0",
+    "context": 1000000,
+    "tool_call": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "stepfun/step-5",
+    "name": "Step 5",
+    "in": "1",
+    "out": "2.7",
+    "cache_read": "0.1",
+    "context": 1000000,
+    "max_output": 64000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "subquadratic/subq-savant-1.4",
+    "name": "SubQ Savant 1.4",
+    "in": "0",
+    "out": "0",
+    "context": 4194304,
+    "max_output": 4194304,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "pdf",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "thinkingmachines/inkling-2-mini",
+    "name": "Inkling 2 Mini",
+    "in": "0.075",
+    "out": "0.3",
+    "cache_read": "0.015",
+    "context": 1048576,
+    "max_output": 1000000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "open_weights": true
+  },
+  {
+    "id": "zai/glm-5.4",
+    "name": "GLM 5.4",
+    "in": "1.4",
+    "out": "4.4",
+    "cache_read": "0.26",
+    "context": 1048576,
+    "max_output": 262144,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
         "text"
       ],
       "output": [

@@ -2,9 +2,9 @@
   {
     "id": "gemini-4-carbon",
     "name": "Gemini 4 Carbon",
-    "in": "2.5",
-    "out": "12.5",
-    "cache_read": "0.125",
+    "in": "5",
+    "out": "25",
+    "cache_read": "0.25",
     "context": 1000000,
     "max_output": 65536,
     "reasoning": true,
@@ -25,9 +25,9 @@
   {
     "id": "gemini-4-argon",
     "name": "Gemini 4 Argon",
-    "in": "2.5",
-    "out": "12.5",
-    "cache_read": "0.125",
+    "in": "5",
+    "out": "25",
+    "cache_read": "0.25",
     "context": 1000000,
     "max_output": 65536,
     "reasoning": true,
@@ -85,25 +85,6 @@
         "image",
         "text",
         "video"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "pareto",
-    "name": "Pareto",
-    "in": "1",
-    "out": "4",
-    "cache_read": "0.0375",
-    "context": 1000000,
-    "max_output": 32768,
-    "tool_call": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
       ],
       "output": [
         "text"
@@ -265,46 +246,6 @@
     }
   },
   {
-    "id": "zai-org-glm-5-1",
-    "name": "GLM 5.1",
-    "in": "1.54",
-    "out": "4.84",
-    "cache_read": "0.286",
-    "context": 200000,
-    "max_output": 80000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "zai-org-glm-5",
-    "name": "GLM 5",
-    "in": "1",
-    "out": "3.2",
-    "cache_read": "0.2",
-    "context": 198000,
-    "max_output": 32000,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "z-ai-glm-5-turbo",
     "name": "GLM 5 Turbo",
     "in": "1.2",
@@ -388,9 +329,9 @@
   {
     "id": "zai-org-glm-4.7",
     "name": "GLM 4.7",
-    "in": "0.55",
-    "out": "2.65",
-    "cache_read": "0.11",
+    "in": "0.4",
+    "out": "1.75",
+    "cache_read": "0.08",
     "context": 198000,
     "max_output": 16384,
     "reasoning": true,
@@ -451,15 +392,14 @@
     "cache_read": "0.09375",
     "cache_creation": "2.34375",
     "cache_creation_1h": "3.75",
-    "context": 1000000,
-    "max_output": 393216,
+    "context": 262144,
+    "max_output": 65536,
     "reasoning": true,
     "tool_call": true,
     "modalities": {
       "input": [
         "image",
-        "text",
-        "video"
+        "text"
       ],
       "output": [
         "text"
@@ -469,9 +409,9 @@
   {
     "id": "qwen-3-8-2-4t-a95b",
     "name": "Qwen 3.8 2.4T",
-    "in": "2.5",
-    "out": "7.5",
-    "cache_read": "0.3125",
+    "in": "2",
+    "out": "6",
+    "cache_read": "0.25",
     "context": 262144,
     "max_output": 65536,
     "reasoning": true,
@@ -635,8 +575,8 @@
   {
     "id": "qwen3-6-27b",
     "name": "Qwen 3.6 27B",
-    "in": "0.325",
-    "out": "3.25",
+    "in": "0.32",
+    "out": "3.2",
     "context": 256000,
     "max_output": 65536,
     "reasoning": true,
@@ -710,25 +650,6 @@
         "image",
         "text",
         "video"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "qwen3-235b-a22b-thinking-2507",
-    "name": "Qwen 3 235B A22B Thinking 2507",
-    "in": "0.45",
-    "out": "3.5",
-    "context": 128000,
-    "max_output": 16384,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "text"
       ],
       "output": [
         "text"
@@ -837,7 +758,7 @@
     "name": "Google Gemma 4 31B Instruct",
     "in": "0.12",
     "out": "0.36",
-    "cache_read": "0.09",
+    "cache_read": "0.05",
     "context": 256000,
     "max_output": 16384,
     "reasoning": true,
@@ -848,25 +769,6 @@
         "image",
         "text",
         "video"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "gemma-4-uncensored",
-    "name": "Gemma 4 Uncensored",
-    "in": "0.1625",
-    "out": "0.5",
-    "context": 256000,
-    "max_output": 8192,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
       ],
       "output": [
         "text"
@@ -1056,8 +958,8 @@
   {
     "id": "mistral-small-3-2-24b-instruct",
     "name": "Mistral Small 3.2 24B Instruct",
-    "in": "0.09375",
-    "out": "0.25",
+    "in": "0.075",
+    "out": "0.2",
     "context": 256000,
     "max_output": 16384,
     "tool_call": true,
@@ -1606,27 +1508,6 @@
     }
   },
   {
-    "id": "kimi-k2-7-code",
-    "name": "Kimi K2.7 Code",
-    "in": "0.75",
-    "out": "3.5",
-    "cache_read": "0.16",
-    "context": 256000,
-    "max_output": 65536,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "image",
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "kimi-k2-6",
     "name": "Kimi K2.6",
     "in": "0.75",
@@ -1648,34 +1529,11 @@
     }
   },
   {
-    "id": "xiaomi-mimo-v2-5",
-    "name": "MiMo-V2.5",
-    "in": "0.4",
-    "out": "2",
-    "cache_read": "0.08",
-    "context": 1000000,
-    "max_output": 65536,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "audio",
-        "image",
-        "text",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "xiaomi-mimo-v2-6-flash",
     "name": "MiMo-V2.6-Flash",
-    "in": "0.175",
-    "out": "0.35",
-    "cache_read": "0.00375",
+    "in": "0.14",
+    "out": "0.28",
+    "cache_read": "0.0028",
     "context": 1000000,
     "max_output": 131072,
     "reasoning": true,
@@ -1882,9 +1740,9 @@
   {
     "id": "deepseek-v3.2",
     "name": "DeepSeek V3.2",
-    "in": "0.33",
-    "out": "0.48",
-    "cache_read": "0.16",
+    "in": "0.26",
+    "out": "0.38",
+    "cache_read": "0.13",
     "context": 160000,
     "max_output": 32768,
     "reasoning": true,
@@ -2445,16 +2303,16 @@
   {
     "id": "openai-gpt-56-sol",
     "name": "GPT-5.6 Sol",
-    "in": "4",
-    "out": "20",
-    "cache_read": "0.4",
-    "cache_creation": "5",
+    "in": "5",
+    "out": "30",
+    "cache_read": "0.5",
+    "cache_creation": "6.25",
     "long_context": {
       "over": 272000,
-      "in": "8",
-      "out": "30",
-      "cache_read": "0.8",
-      "cache_creation": "10"
+      "in": "10",
+      "out": "45",
+      "cache_read": "1",
+      "cache_creation": "12.5"
     },
     "context": 1000000,
     "max_output": 128000,
@@ -2474,16 +2332,16 @@
   {
     "id": "openai-gpt-56-sol-pro",
     "name": "GPT-5.6 Sol Pro",
-    "in": "4",
-    "out": "20",
-    "cache_read": "0.4",
-    "cache_creation": "5",
+    "in": "5",
+    "out": "30",
+    "cache_read": "0.5",
+    "cache_creation": "6.25",
     "long_context": {
       "over": 272000,
-      "in": "8",
-      "out": "30",
-      "cache_read": "0.8",
-      "cache_creation": "10"
+      "in": "10",
+      "out": "45",
+      "cache_read": "1",
+      "cache_creation": "12.5"
     },
     "context": 1000000,
     "max_output": 128000,
@@ -2902,62 +2760,6 @@
     }
   },
   {
-    "id": "minimax-m25",
-    "name": "MiniMax M2.5",
-    "in": "0.27",
-    "out": "0.95",
-    "cache_read": "0.03",
-    "context": 198000,
-    "max_output": 32768,
-    "reasoning": true,
-    "tool_call": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "minimax-m27",
-    "name": "MiniMax M2.7",
-    "in": "0.375",
-    "out": "1.5",
-    "cache_read": "0.06875",
-    "context": 198000,
-    "max_output": 32768,
-    "reasoning": true,
-    "tool_call": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "nvidia-nemotron-3-nano-30b-a3b",
-    "name": "NVIDIA Nemotron 3 Nano 30B",
-    "in": "0.075",
-    "out": "0.3",
-    "context": 128000,
-    "max_output": 16384,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "nvidia-nemotron-3-5-super-vl-120b-a12b",
     "name": "NVIDIA Nemotron 3.5 Super VL 120B",
     "in": "0.2",
@@ -2982,9 +2784,9 @@
   {
     "id": "nvidia-nemotron-3-ultra-550b-a55b",
     "name": "NVIDIA Nemotron 3 Ultra",
-    "in": "0.625",
-    "out": "3.125",
-    "cache_read": "0.1875",
+    "in": "0.5",
+    "out": "2.2",
+    "cache_read": "0.1",
     "context": 256000,
     "max_output": 32768,
     "reasoning": true,
@@ -3016,25 +2818,6 @@
     }
   },
   {
-    "id": "e2ee-glm-5-2-p",
-    "name": "GLM 5.2",
-    "in": "1.75",
-    "out": "5.75",
-    "cache_read": "0.3",
-    "context": 524288,
-    "max_output": 32768,
-    "reasoning": true,
-    "tool_call": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "e2ee-glm-5-3-p",
     "name": "GLM 5.3",
     "in": "1.75",
@@ -3046,44 +2829,6 @@
     "tool_call": true,
     "modalities": {
       "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "e2ee-gpt-oss-120b-p",
-    "name": "GPT OSS 120B",
-    "in": "0.13",
-    "out": "0.65",
-    "context": 128000,
-    "max_output": 32768,
-    "reasoning": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "e2ee-kimi-k3-p",
-    "name": "Kimi K3",
-    "in": "3.75",
-    "out": "18.75",
-    "cache_read": "0.375",
-    "context": 1000000,
-    "max_output": 131072,
-    "reasoning": true,
-    "tool_call": true,
-    "structured_output": true,
-    "modalities": {
-      "input": [
-        "image",
         "text"
       ],
       "output": [
@@ -3166,25 +2911,6 @@
     }
   },
   {
-    "id": "e2ee-deepseek-v4-flash",
-    "name": "DeepSeek V4 Flash",
-    "in": "0.182",
-    "out": "0.373",
-    "cache_read": "0.038",
-    "context": 1000000,
-    "max_output": 8192,
-    "reasoning": true,
-    "tool_call": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
     "id": "e2ee-deepseek-v4-1-flash-1017-abliterated",
     "name": "DeepSeek V4.1 Flash 1017 Abliterated",
     "in": "0.375",
@@ -3244,15 +2970,37 @@
     }
   },
   {
-    "id": "e2ee-kimi-k2-6",
-    "name": "Kimi K2.6",
-    "in": "0.87",
-    "out": "4.12",
-    "cache_read": "0.44",
-    "context": 262144,
-    "max_output": 8192,
+    "id": "qwen-4-35b-a3b",
+    "name": "Qwen 4 35B A3B",
+    "in": "0.04",
+    "out": "0.3",
+    "context": 500000,
+    "max_output": 65536,
     "reasoning": true,
     "tool_call": true,
+    "structured_output": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "inkling-2-mini",
+    "name": "Inkling 2 Mini",
+    "in": "0.12",
+    "out": "0.5",
+    "cache_read": "0.024",
+    "context": 524288,
+    "max_output": 131072,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
     "modalities": {
       "input": [
         "image",
@@ -3264,8 +3012,116 @@
     }
   },
   {
-    "id": "hy4-preview",
-    "name": "Hy4 Preview",
+    "id": "openai-gpt-63-astra",
+    "name": "GPT-6.3 Astra",
+    "in": "8",
+    "out": "40",
+    "cache_read": "0.4",
+    "cache_creation": "10",
+    "long_context": {
+      "over": 272000,
+      "in": "16",
+      "out": "60",
+      "cache_read": "0.8",
+      "cache_creation": "20"
+    },
+    "context": 1050000,
+    "max_output": 128000,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "minimax-m4",
+    "name": "MiniMax M4",
+    "in": "1",
+    "out": "3.875",
+    "cache_read": "0.0625",
+    "context": 1000000,
+    "max_output": 131072,
+    "reasoning": true,
+    "tool_call": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "amazon-ergo-1-0",
+    "name": "Amazon Ergo 1.0",
+    "in": "1",
+    "out": "3",
+    "cache_read": "0.03",
+    "context": 1048568,
+    "max_output": 131072,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-nemotron-3-5-lightning-30b-a3b",
+    "name": "NVIDIA Nemotron 3.5 Lightning 30B",
+    "in": "0.075",
+    "out": "0.3",
+    "context": 262144,
+    "max_output": 32768,
+    "reasoning": true,
+    "tool_call": true,
+    "structured_output": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "e2ee-deepseek-v4-1-flash-1017",
+    "name": "DeepSeek V4.1 Flash 1017",
+    "in": "0.3",
+    "out": "1.2",
+    "cache_read": "0.006",
+    "context": 1000000,
+    "max_output": 8192,
+    "reasoning": true,
+    "tool_call": true,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "hy4",
+    "name": "Hy4",
     "in": "1.0425",
     "out": "3.12625",
     "cache_read": "0.0525",

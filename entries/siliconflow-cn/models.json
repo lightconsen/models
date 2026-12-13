@@ -149,13 +149,6 @@
     "temperature": true
   },
   {
-    "id": "tencent/Hy4-preview",
-    "name": "tencent/Hy4-preview",
-    "in": "6.00",
-    "out": "18.00",
-    "cache_read": "0.30"
-  },
-  {
     "id": "zai-org/GLM-5.3",
     "name": "zai-org/GLM-5.3",
     "in": "8.00",
@@ -215,5 +208,12 @@
     "in": "0.50",
     "out": "4.00",
     "cache_read": "1.50"
+  },
+  {
+    "id": "MiniMaxAI/MiniMax-H3",
+    "name": "MiniMaxAI/MiniMax-H3",
+    "in": "0.50",
+    "out": "4.00",
+    "cache_read": "0.40"
   }
 ]

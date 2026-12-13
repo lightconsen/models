@@ -132,6 +132,7 @@ export default {
     }
 
     const rows = [];
+    const seen = new Set();
     const skipped = { free: 0, decision: 0 };
     const unmapped = [];
     const deals = [];
@@ -155,6 +156,13 @@ export default {
         unmapped.push(name);
         continue;
       }
+      // The grid can price one model on more than one line — a base row beside a
+      // `-NN%` deal row, or two display names that normalise to the same model.
+      // A second row for an id the entry already has would write a duplicate id,
+      // which validate rejects outright; the first reading of a model is the one
+      // kept, matching every other adapter here.
+      if (seen.has(id)) continue;
+      seen.add(id);
       const inRate = rate(inputCell, `${name} input`);
       const outRate = rate(outCell, `${name} output`);
       if (inRate === undefined || outRate === undefined) {

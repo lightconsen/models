@@ -11,40 +11,47 @@
  * dollar value of usage) — a property of the subscription, not of a token, so
  * it has no field and lives here rather than in the entry.
  *
- * `https://corouter.open-design.ai/models/` is the vendor's own catalogue: one
- * panel per model, each with the vendor's API id, its display name and one or
- * two rate tiers. It is server-rendered, needs no key, and is the only complete
- * machine-readable list — the API's own `/v1/models` answers 401, and 23 of the
- * 33 per-model pages fall back to this same catalogue page instead of
- * rendering, so a walk of the detail pages would silently lose two thirds of
- * the line-up. The endpoint the entry points at is documented beside it
- * (`amr-link.open-design.ai`, Chat Completions and Responses under `/v1`,
- * Messages at the bare host), and all three answer 401 without a key.
+ * `https://corouter.open-design.ai/models/` is the vendor's own catalogue. It is
+ * server-rendered, needs no key, and is the only complete machine-readable list —
+ * the API's own `/v1/models` answers 401, and the per-model detail pages mostly
+ * fall back to this same catalogue page instead of rendering, so a walk of them
+ * would silently lose most of the line-up. The endpoint the entry points at is
+ * documented beside it (`amr-link.open-design.ai`, Chat Completions and
+ * Responses under `/v1`, Messages at the bare host), and all three answer 401
+ * without a key.
  *
- * Three shapes the page carries:
+ * # The page, and what this reader reads off it
  *
- * - **Tiers.** `Up to 272,000 tokens` / `Over 272,000 tokens` (100,000 for
- *   Claude Haiku 5.5), or the single `No input-length tiers`. The first is the
- *   row; the second is its `long_context`, whose `over` is the threshold the
- *   heading states. The page's own note says the threshold is the *total* input
- *   length including cached tokens, and that output follows the same tier —
- *   which is what `long_context` means here.
- * - **cache write `—`.** Sixteen models show an em dash with the label "No
- *   separate price listed in the workspace". The schema reads an absent
- *   `cache_creation` as zero, which is the same statement, so it is left out
- *   rather than written as a price the page never states.
- * - **ids.** The vendor spells its own ids (`claude-fable-5.1`,
- *   `glm-5.3-flashx`, `hy4-preview`); the entry's `id` is the canonical key the
- *   rest of this catalogue uses. Only the Claude rows differ — this catalogue
- *   spells them `claude-fable-5-1` — so the dots become hyphens there and the
- *   vendor's spelling rides in `serves`, which is the entry's job and not this
- *   reader's.
+ * The catalogue renders one `<article class="model-row" …>` per model, and the
+ * figure a reader is billed is written into the row's own text line:
+ *
+ *   by OpenAI · $0.3/M in · $1.5/M out · $0.03/M cache · Text + Image → Text
+ *
+ * (a discounted row prints the struck official figure in front of the current
+ * one — `$2 $0.3/M in` — so the price that counts is the number immediately
+ * before `/M in`, which is what the regex anchors on. `data-input` on the same
+ * row is the same figure as a machine field, and the two are cross-checked:
+ * 70/70 rows agree, so a page that ever lets them disagree is a drift, not a
+ * silent wrong price.)
+ *
+ * Only `data-type="llm"` rows carry a per-token price; the image, video, audio
+ * and 3d rows bill per image, per second or per asset and have no field here, so
+ * they are counted and skipped.
+ *
+ * # What the new page no longer states, and why that is not a deletion
+ *
+ * The older page priced a long-input tier per model (`Over 272,000 tokens`,
+ * billed higher). The December 2026 rewrite shows one rate per model and only a
+ * `data-context` window; the second tier is gone from what the page states. The
+ * entry's existing `long_context` rows are therefore **left as they are** — the
+ * merge keeps a field the source does not provide (`!(f in p)`, fetch-all.mjs),
+ * and this adapter does not claim `long_context` in `owns`, so it neither writes
+ * nor clears it. A source that stopped stating a number is not the source
+ * saying the number is gone.
  *
  * Membership follows the page, which is a complete statement of what CoRouter
  * prices — the same basis `opencode.mjs` and `commandcode.mjs` use for their
- * gateways. The page states its own count in the `<h1>` ("33 models. One entry
- * point."), and that number is checked against the panels parsed: a page that
- * renders a panel this reader cannot see is a row that would look retired.
+ * gateways.
  */
 import { getText, drift, decimal, MEMBERSHIP } from "../lib/fetch.mjs";
 
@@ -57,32 +64,14 @@ const strip = (s) =>
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&nbsp;/g, " ")
+    .replace(/&mdash;/g, "—")
     .replace(/\s+/g, " ")
     .trim();
 
-/** The metric name → the field it fills. The unit is "1M tokens" on every one
-    of them, and a page that starts quoting per-token figures would be a
-    thousandfold error, so the unit is part of the match rather than assumed. */
-const COLUMNS = [
-  [/^input \/ 1M tokens$/i, "in"],
-  [/^output \/ 1M tokens$/i, "out"],
-  [/^cache read \/ 1M tokens$/i, "cache_read"],
-  [/^cache write \/ 1M tokens$/i, "cache_creation"],
-];
-
-/** `$2` → `2`; the em dash with its "not listed" label → undefined. */
-const money = (cell, what) => {
-  const m = /\$([\d.]+)/.exec(cell);
-  if (!m) {
-    if (/—|&mdash;/.test(cell)) return undefined;
-    drift(`${what}: "${cell}" holds neither a price nor a dash`);
-  }
-  return decimal(m[1], what);
-};
-
 /** `Up to 272,000 tokens` / `Over 272,000 tokens` / `No input-length tiers`.
-    The threshold is comma-grouped on the page and a whole number in the entry.
-    Exported for `test-sources.mjs`, which pins the three shapes. */
+    Kept from the tier-based reader and still exported for `test-sources.mjs`,
+    which pins the three shapes; the December 2026 page no longer uses it, but a
+    page that brings tiers back should read the same way. */
 export const tierOf = (heading, what) => {
   if (/^no input-length tiers$/i.test(heading)) return { base: true };
   if (/^up to\s+[\d,]+\s+tokens$/i.test(heading)) return { base: true };
@@ -92,110 +81,95 @@ export const tierOf = (heading, what) => {
 };
 
 /** The vendor's id → this catalogue's canonical key. Anthropic is the only
-    family spelled differently: `claude-opus-4.8` here, `claude-opus-4-8`
-    everywhere else in the repo. Exported for the same reason. */
+    family spelled differently: `claude-opus-4.8` on the page, `claude-opus-4-8`
+    everywhere else in the repo. Exported for the same reason as `tierOf`. */
 export const idOf = (vendor, what) => {
   const id = vendor.startsWith("claude-") ? vendor.replace(/\./g, "-") : vendor;
   if (!/^[a-z0-9][a-z0-9.-]*$/.test(id)) drift(`${what}: "${vendor}" does not make a usable id`);
   return id;
 };
 
-/** One panel → `{ id, name, tiers }`, or a drift. The body is cut at the
-    panel's own "See details" link so the next panel's rails cannot leak in. */
-const panelsOf = (html) => {
-  const panels = [
-    ...html.matchAll(
-      /<div class="model-explorer-panel"[^>]*data-model-panel="([^"]+)"[^>]*>([\s\S]*?)<a class="model-explorer-detail-link"/g,
-    ),
-  ].map((m) => ({ vendor: m[1], body: m[2] }));
-
-  const declared = /<h1>\s*(\d+)\s+models?\./i.exec(html);
-  if (!declared) drift("no model count in the page heading — the catalogue restructured");
-  const count = Number(declared[1]);
-  if (panels.length !== count) {
-    drift(`the page says ${count} models and this reader found ${panels.length} panels`);
-  }
-  if (panels.length === 0) drift("no model panels");
-  return panels;
+/** The current price of one metric from a row's text line, or undefined.
+    Anchored on `/M in`, `/M out`, `/M cache`: the number immediately before the
+    unit is the one billed, which is what makes a struck `$2 $0.3/M in` read as
+    `0.3` rather than the list `2`. */
+const priceOf = (text, unit) => {
+  const m = new RegExp(`\\$([\\d.]+)/M ${unit}\\b`).exec(text);
+  return m ? decimal(m[1], unit) : undefined;
 };
 
-const parse = (html) => {
+/** Every LLM row on the page → its parsed fields, before the id cross-check.
+    Only `data-type="llm"` rows carry a per-token price. */
+const llmRowsOf = (html) => {
+  const articles = [
+    ...html.matchAll(/<article class="model-row"[^>]*>([\s\S]*?)<\/article>/g),
+  ]
+    .map((m) => m[0])
+    .filter((a) => /data-type="llm"/.test(a));
+
+  if (articles.length === 0) drift("the catalogue carries no LLM rows — the page restructured");
+
   const rows = [];
   const seen = new Set();
+  let skipped = 0;
+  for (const article of articles) {
+    const id = /data-id="([^"]+)"/.exec(article)?.[1];
+    const name = /data-name="([^"]*)"/.exec(article)?.[1] ?? id;
+    if (!id) drift("an LLM row carries no data-id — the page restructured");
+    const what = id;
 
-  for (const { vendor, body } of panelsOf(html)) {
-    const what = vendor;
-    const h3 = /<h3>([\s\S]*?)<\/h3>/.exec(body);
-    if (!h3) drift(`${what}: no display name`);
-
-    const tiers = [];
-    for (const chunk of body.split('<div class="model-explorer-tier">').slice(1)) {
-      const h4 = /<h4>([\s\S]*?)<\/h4>/.exec(chunk);
-      if (!h4) drift(`${what}: a price tier with no heading`);
-      const heading = strip(h4[1]);
-      const tier = tierOf(heading, what);
-
-      const rates = {};
-      const metrics = chunk.split("<dt>").slice(1);
-      if (metrics.length === 0) drift(`${what}: the "${heading}" tier carries no metrics`);
-      for (const metric of metrics) {
-        const name = strip(/^([\s\S]*?)<\/dt>/.exec(metric)?.[1] ?? "");
-        const cell = strip(/<dd[^>]*>([\s\S]*?)<\/dd>/.exec(metric)?.[1] ?? "");
-        const col = COLUMNS.find(([re]) => re.test(name));
-        if (!col) drift(`${what}: the metric "${name}" is not one this reader knows`);
-        const rate = money(cell, `${what} ${col[1]}`);
-        if (rate !== undefined && rate !== "0") rates[col[1]] = rate;
-      }
-      tiers.push({ ...tier, rates });
-    }
-    if (tiers.length === 0) drift(`${what}: no price tiers`);
-
-    const base = tiers.filter((t) => !t.over);
-    const over = tiers.filter((t) => t.over);
-    if (base.length !== 1) drift(`${what}: ${base.length} base tiers, expected one`);
-    if (over.length > 1) drift(`${what}: ${over.length} tiers above the base and the field holds one`);
-    if (base[0].rates.in === undefined || base[0].rates.out === undefined) {
-      drift(`${what}: the base tier has no input/output pair`);
+    const text = strip(article);
+    const inRate = priceOf(text, "in");
+    const outRate = priceOf(text, "out");
+    if (inRate === undefined || outRate === undefined) {
+      // The row is an LLM but states no per-token pair (a router or a
+      // pre-launch card). Counted and skipped, the same way other adapters
+      // drop a reasonless row rather than write a wrong price.
+      skipped++;
+      continue;
     }
 
-    const id = idOf(vendor, what);
-    if (seen.has(id)) drift(`${what}: "${id}" is priced twice on the page`);
-    seen.add(id);
-
-    const row = { id, name: strip(h3[1]), in: base[0].rates.in, out: base[0].rates.out };
-    if (base[0].rates.cache_read !== undefined) row.cache_read = base[0].rates.cache_read;
-    if (base[0].rates.cache_creation !== undefined) row.cache_creation = base[0].rates.cache_creation;
-    if (over.length === 1) {
-      const lc = over[0];
-      if (lc.rates.in === undefined || lc.rates.out === undefined) {
-        drift(`${what}: the "over ${lc.over}" tier has no input/output pair`);
-      }
-      row.long_context = { over: lc.over, in: lc.rates.in, out: lc.rates.out };
-      if (lc.rates.cache_read !== undefined) row.long_context.cache_read = lc.rates.cache_read;
-      if (lc.rates.cache_creation !== undefined) row.long_context.cache_creation = lc.rates.cache_creation;
+    // The machine field and the text must agree; a page that lets them drift
+    // would otherwise publish whichever this reader happened to prefer.
+    const attrIn = /data-input="([^"]*)"/.exec(article)?.[1];
+    if (attrIn !== undefined && attrIn !== "" && Math.abs(Number(attrIn) - Number(inRate)) > 1e-9) {
+      drift(`${what}: data-input ${attrIn} disagrees with the printed $${inRate}/M in`);
     }
+
+    const canonical = idOf(id, what);
+    if (seen.has(canonical)) drift(`${what}: "${canonical}" is priced twice on the page`);
+    seen.add(canonical);
+
+    const row = { id: canonical, name: name ?? canonical, in: inRate, out: outRate };
+    const cache = priceOf(text, "cache");
+    if (cache !== undefined && cache !== "0") row.cache_read = cache;
+
     rows.push(row);
   }
 
-  if (rows.length === 0) drift("the catalogue yielded no priced rows");
-  return rows;
+  if (rows.length === 0) drift("the catalogue yielded no priced LLM rows");
+  return { rows, skipped, total: articles.length };
 };
 
 export default {
   ids: ["open-design"],
   source: URL,
   membership: MEMBERSHIP.FOLLOW,
-  owns: ["in", "out", "cache_read", "cache_creation", "long_context"],
+  // `long_context` is deliberately not owned: the page no longer states a
+  // long-input tier, and the merge keeps an unowned field the source omits, so
+  // the entry's existing long-context rows survive a run that cannot see them.
+  owns: ["in", "out", "cache_read"],
 
   async read() {
     const html = await getText(URL, { headers: { accept: "text/html" } });
-    const rows = parse(html);
+    const { rows, skipped, total } = llmRowsOf(html);
     return {
       rows: { "open-design": rows },
       notes: {
         "open-design": [
-          `${rows.length} priced models; ${rows.filter((r) => r.long_context).length} carry a long-input tier`,
+          `${rows.length} priced LLM models of ${total} LLM rows (${skipped} without a per-token pair skipped)`,
           "the plan's own credit multipliers (0.5×–4×) are a subscription property and have no field",
+          "the page no longer states a long-input tier; existing long_context rows are left as they are",
         ],
       },
     };

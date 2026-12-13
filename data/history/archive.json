@@ -1,0 +1,9 @@
+{
+  "versions": {
+    "127": {
+      "sha256": "f04c26338a1f091c80ae41e9ed30368fd4a4730a0f76d6e6fa510570124a4884",
+      "generated_at": "2026-12-13"
+    }
+  },
+  "merge_hint": "publish.yml merges this one-entry index into the R2 copy of history/archive.json — this file is one build's increment, not the archive"
+}

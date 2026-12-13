@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-13T06:33:07.465Z",
+  "catalog": {
+    "count": 68,
+    "sha256": "ea2eb8ebbfdb20deb3dd31d5fb497864809f0ea50a7d5a4272e5d1eb364063be"
+  },
+  "models": {
+    "version": 127,
+    "sha256": "f04c26338a1f091c80ae41e9ed30368fd4a4730a0f76d6e6fa510570124a4884"
+  },
+  "news": {
+    "count": 3,
+    "sha256": "504b6a74bc96354eb123f186bf6a08303c7cebb88272fb2692019338b4cb9683"
+  },
+  "history": {
+    "version": 127,
+    "sha256": "f04c26338a1f091c80ae41e9ed30368fd4a4730a0f76d6e6fa510570124a4884",
+    "archive": "history/archive.json"
+  }
+}

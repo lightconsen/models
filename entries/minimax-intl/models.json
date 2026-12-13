@@ -39,5 +39,12 @@
     "context": 1000000,
     "reasoning": true,
     "tool_call": true
+  },
+  {
+    "id": "minimax-m4",
+    "name": "MiniMax M4",
+    "in": "0.80",
+    "out": "3.10",
+    "cache_read": "0.05"
   }
 ]

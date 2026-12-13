@@ -27,6 +27,15 @@ on:
     # delays or drops the runs that arrive with the herd.
     - cron: "43 6 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: >-
+          Write even when the run exceeds the run-wide limit. For draining a
+          backlog after the daily runs have refused for a while — the changes are
+          real, they just arrived all at once. Reads-only entries never enter
+          `changed`, so a source that could not be read is still left untouched.
+        type: boolean
+        default: false
 
 # The push and the pull request are done with SYNC_PAT (see the checkout step),
 # so these bounds GITHUB_TOKEN, which this workflow no longer writes with. Kept
@@ -75,7 +84,9 @@ jobs:
         id: read
         run: |
           set +e
-          node scripts/fetch-all.mjs --write --commit --outcome "$RUNNER_TEMP/outcome.json" > "$RUNNER_TEMP/sync.log" 2>&1
+          FORCE=""
+          if [ "${{ inputs.force }}" = "true" ]; then FORCE="--force-write"; fi
+          node scripts/fetch-all.mjs --write --commit $FORCE --outcome "$RUNNER_TEMP/outcome.json" > "$RUNNER_TEMP/sync.log" 2>&1
           code=$?
           set -e
           cat "$RUNNER_TEMP/sync.log"

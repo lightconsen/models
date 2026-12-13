@@ -47,6 +47,29 @@ export const network = (msg) => {
   throw new Network(msg);
 };
 
+/** How many times a 429 is retried before it drifts, and the backoff base.
+    Small on purpose: this is to ride out a per-IP throttle on a paginated
+    feed, not to fight a host that has decided to refuse this runner. */
+const RATE_LIMIT_RETRIES = 3;
+const RATE_LIMIT_BASE_MS = 2000;
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Wait for a 429: the host's `Retry-After` (seconds or a date) when it states
+    one, else an exponential backoff. Capped so a hostile header cannot stall a
+    run for minutes. */
+const retryDelayMs = (res, attempt) => {
+  const base = RATE_LIMIT_BASE_MS * 2 ** attempt;
+  const header = res.headers?.get?.("retry-after");
+  if (header) {
+    const secs = Number(header);
+    if (Number.isFinite(secs)) return Math.min(Math.max(secs, 0) * 1000, 30_000);
+    const when = Date.parse(header);
+    if (Number.isFinite(when)) return Math.min(Math.max(when - Date.now(), 0), 30_000);
+  }
+  return Math.min(base, 30_000);
+};
+
 /** `--flag value`, or the fallback. */
 export const argOf = (name, fallback = null) => {
   const i = process.argv.indexOf(name);
@@ -78,23 +101,37 @@ export const has = (name) => process.argv.includes(name);
  * `scripts/probe-sources.mjs` around for re-measuring rather than trusting this
  * list anywhere else.
  */
-export const get = async (url, { headers = {}, timeout = TIMEOUT } = {}) => {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeout);
-  try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { "user-agent": UA, ...headers } });
-    if (!res.ok) drift(`${url}: HTTP ${res.status}`);
-    return res;
-  } catch (err) {
-    if (err instanceof Drift) throw err;
-    // A connection that never made it, or a reply that never came. Deliberately
-    // *not* a Drift: a host that refuses this network (a Chinese site refusing
-    // foreign datacentre IPs, an unresolvable route) says nothing about the
-    // vendor's page, and the runner distinguishes the two.
-    if (err.name === "AbortError") network(`${url}: no response in ${timeout / 1000}s`);
-    network(`${url}: ${err.message}`);
-  } finally {
-    clearTimeout(timer);
+export const get = async (url, { headers = {}, timeout = TIMEOUT, retries = RATE_LIMIT_RETRIES } = {}) => {
+  // A 429 is the one status that says "try again shortly", not "this is the
+  // wrong page": Azure's retail-price feed pages ~24 deep and throttles the
+  // later `$skip` pages to a rate that a single pass trips, so the whole
+  // azure-openai entry read as unreadable on every run. Retrying a 429 a few
+  // times, honouring `Retry-After` when the host states it, is the difference
+  // between "this runner is over its budget right now" and "the page is gone".
+  // Any other non-2xx still drifts on the first try — a 404 or 403 is final.
+  for (let attempt = 0; ; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeout);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, headers: { "user-agent": UA, ...headers } });
+      if (res.status === 429 && attempt < retries) {
+        clearTimeout(timer);
+        await sleep(retryDelayMs(res, attempt));
+        continue;
+      }
+      if (!res.ok) drift(`${url}: HTTP ${res.status}`);
+      return res;
+    } catch (err) {
+      if (err instanceof Drift) throw err;
+      // A connection that never made it, or a reply that never came. Deliberately
+      // *not* a Drift: a host that refuses this network (a Chinese site refusing
+      // foreign datacentre IPs, an unresolvable route) says nothing about the
+      // vendor's page, and the runner distinguishes the two.
+      if (err.name === "AbortError") network(`${url}: no response in ${timeout / 1000}s`);
+      network(`${url}: ${err.message}`);
+    } finally {
+      clearTimeout(timer);
+    }
   }
 };
 

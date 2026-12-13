@@ -167,31 +167,43 @@ const catalogueOf = (html) => {
       }
     })
     .join("");
-  const at = payload.indexOf('"models":[');
-  if (at < 0) return null;
-  const start = payload.indexOf("[", at);
-  let depth = 0;
-  let inStr = false;
-  let esc = false;
-  for (let i = start; i < payload.length; i++) {
-    const c = payload[i];
-    if (inStr) {
-      if (esc) esc = false;
-      else if (c === "\\") esc = true;
-      else if (c === '"') inStr = false;
-      continue;
-    }
-    if (c === '"') inStr = true;
-    else if (c === "[") depth++;
-    else if (c === "]" && --depth === 0) {
-      try {
-        return JSON.parse(payload.slice(start, i + 1));
-      } catch {
-        return null;
+
+  // The page ships more than one `"models":[` array — the header's featured
+  // strip is one, the full catalogue is another — and which one comes first is
+  // not guaranteed: an edge node was seen serving the six featured entries
+  // ahead of the 337-model catalogue, and taking the first array read that
+  // strip as the catalogue and found no `serverless` field. So every array is
+  // considered, and the catalogue is the one whose rows actually carry the
+  // `serverless` flag; the largest such wins if there are several.
+  const arrays = [];
+  for (let at = payload.indexOf('"models":['); at >= 0; at = payload.indexOf('"models":[', at + 1)) {
+    const start = payload.indexOf("[", at);
+    let depth = 0;
+    let inStr = false;
+    let esc = false;
+    for (let i = start; i < payload.length; i++) {
+      const c = payload[i];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === "\\") esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === "[") depth++;
+      else if (c === "]" && --depth === 0) {
+        try {
+          arrays.push(JSON.parse(payload.slice(start, i + 1)));
+        } catch {
+          // A truncated slice is not the catalogue; skip it.
+        }
+        break;
       }
     }
   }
-  return null;
+  const withFlag = arrays.filter((a) => Array.isArray(a) && a.some((m) => m && "serverless" in m));
+  if (withFlag.length === 0) return null;
+  return withFlag.reduce((big, a) => (a.length > big.length ? a : big));
 };
 
 export default {

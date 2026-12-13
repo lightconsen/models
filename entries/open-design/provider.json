@@ -16,5 +16,6 @@
       "endpoint": "https://amr-link.open-design.ai"
     }
   ],
-  "desc": "OpenDesign's CoRouter gateway, metering plan credits and pay-as-you-go top-ups at the same per-token rates"
+  "desc": "OpenDesign's CoRouter gateway, metering plan credits and pay-as-you-go top-ups at the same per-token rates",
+  "prices_as_of": "2026-12-13"
 }

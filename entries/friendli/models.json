@@ -81,5 +81,23 @@
         "text"
       ]
     }
+  },
+  {
+    "id": "zai-org/GLM-5.4",
+    "name": "zai-org/GLM-5.4",
+    "in": "1.4",
+    "out": "4.4",
+    "cache_read": "0.26",
+    "context": 1048576,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
   }
 ]

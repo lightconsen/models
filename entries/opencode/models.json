@@ -35,13 +35,6 @@
     "cache_read": "0.104"
   },
   {
-    "id": "kimi-k2.7-code",
-    "name": "Kimi K2.7 Code",
-    "in": "0.95",
-    "out": "4",
-    "cache_read": "0.19"
-  },
-  {
     "id": "kimi-k3",
     "name": "Kimi K3",
     "in": "3",
@@ -206,21 +199,6 @@
     "cache_creation": "3.75"
   },
   {
-    "id": "claude-sonnet-4-5",
-    "name": "Claude Sonnet 4.5",
-    "in": "3",
-    "out": "15",
-    "cache_read": "0.3",
-    "cache_creation": "3.75",
-    "long_context": {
-      "over": 200000,
-      "in": "6",
-      "out": "22.5",
-      "cache_read": "0.6",
-      "cache_creation": "7.5"
-    }
-  },
-  {
     "id": "claude-haiku-5-5",
     "name": "Claude Haiku 5.5",
     "in": "0.1",
@@ -246,9 +224,9 @@
   {
     "id": "gemini-4-argon",
     "name": "Gemini 4 Argon",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.1"
+    "in": "4",
+    "out": "20",
+    "cache_read": "0.2"
   },
   {
     "id": "gemini-3.8-flash",
@@ -599,9 +577,9 @@
   {
     "id": "gemini-4-carbon",
     "name": "Gemini 4 Carbon",
-    "in": "2",
-    "out": "10",
-    "cache_read": "0.1"
+    "in": "4",
+    "out": "20",
+    "cache_read": "0.2"
   },
   {
     "id": "gemini-4-hydrogen",
@@ -658,6 +636,52 @@
       "out": "15",
       "cache_read": "0.2",
       "cache_creation": "5"
+    }
+  },
+  {
+    "id": "kimi-k3.1-pro",
+    "name": "Kimi K3.1 Pro",
+    "in": "2",
+    "out": "10",
+    "cache_read": "0.2",
+    "cache_creation": "2"
+  },
+  {
+    "id": "amazon-ergo-1.0",
+    "name": "Amazon Ergo 1.0",
+    "in": "1.1",
+    "out": "3.3",
+    "cache_read": "0.033",
+    "cache_creation": "1.375"
+  },
+  {
+    "id": "qwen3.8-omni-flash",
+    "name": "Qwen3.8 Omni Flash",
+    "in": "0.113",
+    "out": "0.382",
+    "cache_read": "0.014",
+    "cache_creation": "0.113"
+  },
+  {
+    "id": "deepseek-v4.1-flash-ultra-fast",
+    "name": "DeepSeek V4.1 Flash Ultra Fast",
+    "in": "1.2",
+    "out": "4.8",
+    "cache_read": "0.024"
+  },
+  {
+    "id": "gpt-6.3-astra",
+    "name": "GPT 6.3 Astra",
+    "in": "8",
+    "out": "40",
+    "cache_read": "0.4",
+    "cache_creation": "10",
+    "long_context": {
+      "over": 272000,
+      "in": "16",
+      "out": "60",
+      "cache_read": "0.8",
+      "cache_creation": "20"
     }
   }
 ]

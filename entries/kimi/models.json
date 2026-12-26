@@ -32,5 +32,14 @@
     "cache_read": "1.30",
     "cache_creation": "26.00",
     "cache_creation_1h": "52.00"
+  },
+  {
+    "id": "kimi-k3.2-flash",
+    "name": "kimi-k3.2-flash",
+    "in": "2.00",
+    "out": "8.00",
+    "cache_read": "0.04",
+    "cache_creation": "2.00",
+    "cache_creation_1h": "4.00"
   }
 ]

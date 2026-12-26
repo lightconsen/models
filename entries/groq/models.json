@@ -38,8 +38,8 @@
   {
     "id": "openai/gpt-oss-120b",
     "name": "GPT OSS 120B",
-    "in": "0.15",
-    "out": "0.6",
+    "in": "0.33",
+    "out": "0.71",
     "cache_read": "0.075",
     "context": 131072,
     "max_output": 65536,
@@ -50,8 +50,8 @@
   {
     "id": "openai/gpt-oss-20b",
     "name": "GPT OSS 20B",
-    "in": "0.075",
-    "out": "0.3",
+    "in": "0.17",
+    "out": "0.36",
     "cache_read": "0.0375",
     "context": 131072,
     "max_output": 65536,
@@ -62,8 +62,8 @@
   {
     "id": "openai/gpt-oss-safeguard-20b",
     "name": "Safety GPT OSS 20B",
-    "in": "0.075",
-    "out": "0.3",
+    "in": "0.17",
+    "out": "0.36",
     "context": 131072,
     "max_output": 65536,
     "reasoning": true,

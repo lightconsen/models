@@ -365,5 +365,12 @@
     "in": "0.300",
     "out": "1.000",
     "cache_read": "0.100"
+  },
+  {
+    "id": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "name": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "in": "0.300",
+    "out": "1.200",
+    "cache_read": "0.006"
   }
 ]

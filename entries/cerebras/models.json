@@ -43,5 +43,11 @@
         "text"
       ]
     }
+  },
+  {
+    "id": "inkling-2-small",
+    "name": "Inkling 2 Small",
+    "in": "0.19",
+    "out": "1.50"
   }
 ]

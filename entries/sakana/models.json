@@ -20,9 +20,9 @@
   {
     "id": "sakana-namazu",
     "name": "Sakana Namazu",
-    "in": "0.95",
-    "out": "4",
-    "cache_read": "0.15",
+    "in": "1.9",
+    "out": "6",
+    "cache_read": "0.3",
     "context": 262144,
     "max_output": 65536,
     "reasoning": true,

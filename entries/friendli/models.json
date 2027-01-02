@@ -20,31 +20,11 @@
     }
   },
   {
-    "id": "zai-org/GLM-5.2",
-    "name": "GLM-5.2",
+    "id": "zai-org/GLM-5.3",
+    "name": "GLM-5.3",
     "in": "1.4",
     "out": "4.4",
     "cache_read": "0.26",
-    "context": 1048576,
-    "max_output": 131072,
-    "reasoning": true,
-    "tool_call": true,
-    "temperature": true,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    }
-  },
-  {
-    "id": "zai-org/GLM-5.3",
-    "name": "GLM-5.3",
-    "in": "1.26",
-    "out": "3.96",
-    "cache_read": "0.234",
     "context": 1048576,
     "max_output": 131072,
     "reasoning": true,
@@ -71,6 +51,24 @@
     "reasoning": true,
     "tool_call": true,
     "temperature": true,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    }
+  },
+  {
+    "id": "zai-org/GLM-5.4",
+    "name": "zai-org/GLM-5.4",
+    "in": "1.19",
+    "out": "3.74",
+    "cache_read": "0.221",
+    "context": 1048576,
     "modalities": {
       "input": [
         "image",

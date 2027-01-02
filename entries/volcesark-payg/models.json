@@ -2,9 +2,9 @@
   {
     "id": "doubao-seed-evolving",
     "name": "Doubao Seed Evolving",
-    "in": "6.00",
-    "out": "30.00",
-    "cache_read": "1.20",
+    "in": "3.00",
+    "out": "15.00",
+    "cache_read": "0.15",
     "flagship": true,
     "context": 1024000,
     "max_output": 256000,
@@ -76,18 +76,6 @@
     "reasoning": true,
     "tool_call": true,
     "structured_output": true,
-    "temperature": true
-  },
-  {
-    "id": "doubao-seed-2.0-code",
-    "name": "Doubao Seed 2.0 Code",
-    "in": "3.2",
-    "out": "16.0",
-    "cache_read": "0.64",
-    "context": 256000,
-    "max_output": 128000,
-    "reasoning": true,
-    "tool_call": true,
     "temperature": true
   },
   {

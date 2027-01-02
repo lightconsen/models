@@ -301,20 +301,20 @@
   {
     "id": "gpt-5.6-sol",
     "name": "GPT-5.6 Sol",
-    "in": "4",
-    "out": "20",
-    "cache_read": "0.4",
-    "cache_creation": "5",
+    "in": "5",
+    "out": "30",
+    "cache_read": "0.5",
+    "cache_creation": "6.25",
     "context": 1050000,
     "max_output": 128000,
     "reasoning": true,
     "tool_call": true,
     "long_context": {
       "over": 272000,
-      "cache_read": "0.8",
-      "out": "30",
-      "in": "8",
-      "cache_creation": "10"
+      "out": "45",
+      "cache_read": "1",
+      "in": "10",
+      "cache_creation": "12.5"
     }
   },
   {

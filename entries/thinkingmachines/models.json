@@ -1,18 +1,66 @@
 [
   {
-    "id": "thinkingmachines/Inkling-Small",
-    "name": "Inkling-Small",
+    "id": "thinkingmachines/Inkling 2 Small",
+    "name": "Inkling 2 Small",
     "in": "0.30",
-    "out": "1.20",
-    "cache_read": "0.06",
+    "out": "1.00",
+    "cache_read": "0.03",
     "context": 262144
   },
   {
-    "id": "thinkingmachines/Inkling",
-    "name": "Inkling",
-    "in": "1.00",
-    "out": "4.05",
-    "cache_read": "0.17",
+    "id": "thinkingmachines/Inkling 2 Mini",
+    "name": "Inkling 2 Mini",
+    "in": "0.15",
+    "out": "0.50",
+    "cache_read": "0.015",
+    "context": 262144
+  },
+  {
+    "id": "thinkingmachines/GLM-5.3",
+    "name": "GLM-5.3",
+    "in": "3.78",
+    "out": "12.15",
+    "cache_read": "0.756",
+    "context": 262144
+  },
+  {
+    "id": "thinkingmachines/GLM-5.3-Flash",
+    "name": "GLM-5.3-Flash",
+    "in": "0.60",
+    "out": "1.40",
+    "cache_read": "0.12",
+    "context": 262144
+  },
+  {
+    "id": "thinkingmachines/DeepSeek-V4.1-Flash-1017",
+    "name": "DeepSeek-V4.1-Flash-1017",
+    "in": "0.35",
+    "out": "1.40",
+    "cache_read": "0.035",
+    "context": 262144
+  },
+  {
+    "id": "thinkingmachines/DeepSeek-V4.1-Flash-1214",
+    "name": "DeepSeek-V4.1-Flash-1214",
+    "in": "0.35",
+    "out": "1.40",
+    "cache_read": "0.035",
+    "context": 262144
+  },
+  {
+    "id": "thinkingmachines/Qwen4-35B-A3B",
+    "name": "Qwen4-35B-A3B",
+    "in": "0.12",
+    "out": "0.96",
+    "cache_read": "0.012",
+    "context": 262144
+  },
+  {
+    "id": "thinkingmachines/Qwen3.8-27B",
+    "name": "Qwen3.8-27B",
+    "in": "0.50",
+    "out": "3.50",
+    "cache_read": "0.10",
     "context": 262144
   }
 ]
